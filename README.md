@@ -188,7 +188,7 @@ Alongside rule-based digital forensics and web evidence retrieval, LokLens AI in
 |---|---|---|---|---|---|---|
 | **FEVER Claim Verifier** | `cross-encoder/nli-deberta-v3-small` | TF-IDF + Logistic Regression | `pietrolesci/nli_fever` (FEVER v1.0 NLI) | Claim vs. Evidence NLI (`SUPPORTS`, `REFUTES`, `NOT ENOUGH INFO`) | **`74.85%`** *(9,999 pairs)* | `POST /api/ml/verify-claim` |
 | **FakeNewsNet Political Classifier** | `distilbert-base-uncased` | XGBoost (TF-IDF + spaCy NER) | FakeNewsNet (`BuzzFeed` + `PolitiFact`) + ISOT Political News | Stylistic News Classification (`REAL`, `FAKE`) | **`93.31%`** *(DistilBERT)* / **`92.52%`** *(XGBoost)* *(254 articles)* | `POST /api/ml/classify-news` |
-| **NewsCLIPpings Consistency** | PyTorch MLP (`[512, 256]`) | XGBoost (`concat+diff+cos`) | `NewsCLIPpings` (`merged_balanced`) + CLIP embeddings | Image–Caption Consistency (`MATCHED`, `MISMATCHED`) | **`72.16%`** *(ROC-AUC `0.7991`, 7,264 pairs)* | `POST /api/ml/image-text-consistency` |
+| **NewsCLIPpings Consistency** | Evidence-trained classifier + PyTorch MLP | XGBoost (`concat+diff+cos`) | `NewsCLIPpings` (`merged_balanced`) + CLIP embeddings | Image–Caption Consistency (`MATCHED`, `MISMATCHED`) | **72.92%** (MLP), **84.39%** (with archived search evidence) | `POST /api/ml/image-text-consistency` |
 
 ---
 
@@ -230,17 +230,28 @@ Alongside rule-based digital forensics and web evidence retrieval, LokLens AI in
 
 ---
 
-### 3. NewsCLIPpings Image–Text Consistency Detector (`models/newsclippings_image_text/`)
-* **Dataset**: **`NewsCLIPpings` (`merged_balanced`)** — **71,072** train / **7,024** val / **7,264** test image–caption pairs paired with precomputed **`openai/clip-vit-base-patch32`** embeddings (`512-d` image + `512-d` text).
-* **Why we use it**: Detects **out-of-context or repurposed news imagery** — for example, when an authentic historical photograph is attached to an unrelated breaking-news caption (`MISMATCHED` vs. `MATCHED`).
-* **How it works**:
-  * **Feature Fusion (`concat+diff+cos`, 1,537-d)** (`newsclippings_preprocessor.py`): Given L2-normalized CLIP image embedding $v_{\text{img}} \in \mathbb{R}^{512}$ and text embedding $v_{\text{txt}} \in \mathbb{R}^{512}$, constructs $[v_{\text{img}};\; v_{\text{txt}};\; |v_{\text{img}} - v_{\text{txt}}|;\; \cos(v_{\text{img}}, v_{\text{txt}})]$.
-  * **Primary Model (`PyTorch MLP`)**: A `[512, 256]` MLP trained on the 1,537-d fused vectors (`batch_size=256`).
-  * **Classical Baseline (`XGBoost`)**: Trained alongside Logistic Regression and Random Forest on the same fused features.
-  * **Evaluation (7,264 test pairs)**:
-    * **PyTorch MLP**: `72.16%` accuracy, `0.7214` F1, **`0.7991` ROC-AUC**.
-    * **XGBoost Baseline**: `69.62%` accuracy, `0.6959` F1, `0.7776` ROC-AUC.
-  * **Inference** (`newsclippings_inference.py`): Accepts `(image_path, caption)`, extracts live CLIP embeddings for the image and caption, and outputs `MATCHED` (`0`) or `MISMATCHED` (`1`) with cosine similarity.
+### 3. NewsCLIPpings image–caption consistency
+
+LokLens checks whether a news image fits its caption. The image–caption endpoint uses a CLIP-based MLP and accepts search evidence for the evidence-trained classifier. Both predict `MATCHED` (0) or `MISMATCHED` (1). [Swagger request example](backend/ML_TRAINING_README.md#use-search-evidence-in-swagger)
+
+| Model | Held-out accuracy | Macro F1 | ROC-AUC |
+|---|---:|---:|---:|
+| Image and caption MLP used by the API | 72.92% | 0.7292 | 0.8052 |
+| Evidence-trained classifier on archived search results | **84.39%** | **0.8439** | **0.9252** |
+
+The standalone model correctly classified **6,130 of 7,264** NewsCLIPpings test pairs, including 32 pairs that used the MLP fallback because evidence was unavailable. These scores measure performance on the mixed-topic benchmark. Accuracy on live political uploads still needs a separate evaluation.
+
+#### Test the saved standalone model
+
+From the repository root, run these commands in PowerShell on the prepared project checkout. This evaluates the saved weights and prints fresh predictions as aggregate metrics.
+
+```powershell
+Set-Location backend
+$env:HF_HUB_OFFLINE = "1"
+.\venv\Scripts\python.exe -m ml.evaluation.evaluate_newsclippings_evidence
+```
+
+Look for `Correct: 6130/7264` and `With evidence: 7232/7264`. The [ML testing guide](backend/ML_TRAINING_README.md#test-the-saved-newsclippings-model) lists required local files, expected metrics, and the command for the backend test suite.
 
 ---
 

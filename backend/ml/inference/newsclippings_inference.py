@@ -8,7 +8,7 @@ Returns:
         "confidence": float,
         "cosine_similarity": float,
         "all_scores": {"MATCHED": f, "MISMATCHED": f},
-        "model_type": "mlp" | "classical",
+        "model_type": "evidence" | "mlp" | "classical",
         "processing_status": "ok" | "error",
         "note": str
     }
@@ -19,6 +19,7 @@ import json
 import logging
 import pickle
 import sys
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Dict, Optional
 
@@ -37,15 +38,38 @@ _classical_model = None
 _model_type = None
 _model_config = None
 _device = None
+_is_pair_classifier = False
+_pair_threshold = 0.5
 
 
 def load_model(prefer: str = "mlp"):
-    global _model, _classical_model, _model_type, _model_config, _device
+    global _model, _classical_model, _model_type, _model_config, _device, _is_pair_classifier, _pair_threshold
 
     if _model is not None or _classical_model is not None:
         return
 
     if prefer == "mlp":
+        expanded_weights = MODEL_DIR / "expanded_training" / "model.pt"
+        expanded_results = MODEL_DIR / "expanded_training" / "results.json"
+        if expanded_weights.exists():
+            try:
+                import torch
+                from ml.training.train_newsclippings_expanded import PairClassifier
+
+                pair_model = PairClassifier()
+                pair_model.load_state_dict(torch.load(expanded_weights, map_location="cpu", weights_only=True))
+                _device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+                pair_model.to(_device).eval()
+                if expanded_results.exists():
+                    _pair_threshold = float(json.loads(expanded_results.read_text(encoding="utf8")).get("threshold", 0.5))
+                _model = pair_model
+                _model_type = "mlp"
+                _is_pair_classifier = True
+                logger.info("NewsCLIPpings expanded PairClassifier loaded (threshold=%.2f).", _pair_threshold)
+                return
+            except Exception as e:
+                logger.warning("Expanded PairClassifier load failed (%s), trying baseline MLP ...", e)
+
         try:
             import torch
             from ml.training.train_newsclippings import MLPClassifier
@@ -65,6 +89,7 @@ def load_model(prefer: str = "mlp"):
             mlp.to(_device).eval()
             _model = mlp
             _model_type = "mlp"
+            _is_pair_classifier = False
             logger.info("NewsCLIPpings MLP loaded.")
             return
         except Exception as e:
@@ -79,9 +104,9 @@ def load_model(prefer: str = "mlp"):
     logger.info("NewsCLIPpings classical model loaded.")
 
 
-def _get_clip_embeddings(image_path: Optional[str], caption: str):
+def _get_clip_embeddings(image_path: Optional[str], caption: str, *, strict_image: bool = False):
     from ml.preprocessing.newsclippings_preprocessor import embed_images_clip, embed_texts_clip
-    img_emb = embed_images_clip([image_path])[0] if image_path else np.zeros(512, dtype=np.float32)
+    img_emb = embed_images_clip([image_path], strict=strict_image)[0] if image_path else np.zeros(512, dtype=np.float32)
     txt_emb = embed_texts_clip([caption])[0]
     return img_emb, txt_emb
 
@@ -90,6 +115,7 @@ def predict(
     image_path: Optional[str],
     caption: str,
     prefer: str = "mlp",
+    evidence: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """
     Predict image-text consistency.
@@ -102,10 +128,13 @@ def predict(
     if not caption:
         return {"processing_status": "error", "error": "Empty caption."}
 
-    load_model(prefer)
+    if evidence is None:
+        load_model(prefer)
+    elif not image_path:
+        return {"processing_status": "error", "error": "Provide image_path for evidence-based inference."}
 
     try:
-        img_emb, txt_emb = _get_clip_embeddings(image_path, caption)
+        img_emb, txt_emb = _get_clip_embeddings(image_path, caption, strict_image=evidence is not None)
 
         # Cosine similarity (pre-normalized embeddings)
         img_n = img_emb / (np.linalg.norm(img_emb) + 1e-9)
@@ -119,6 +148,8 @@ def predict(
             fusion="concat+diff+cos", fit=False, scaler=None,
         )
 
+        if evidence is not None:
+            return _predict_with_evidence(X, cos_sim, evidence)
         if _model_type == "mlp":
             return _predict_mlp(X, cos_sim)
         else:
@@ -128,12 +159,61 @@ def predict(
         return {"processing_status": "error", "error": str(e)}
 
 
+@lru_cache(maxsize=1)
+def _load_evidence_models():
+    import joblib
+    import torch
+    from ml.training.train_newsclippings import MLPClassifier
+
+    directory = MODEL_DIR / "evidence"
+    model, weight = joblib.load(directory / "classifier.joblib")
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    baseline = MLPClassifier(1537).to(device)
+    baseline.load_state_dict(torch.load(directory / "baseline_mlp.pt", map_location=device))
+    return model, weight, baseline.eval(), device
+
+
+def _predict_with_evidence(X: np.ndarray, cos_sim: float, evidence: Dict[str, Any]) -> Dict[str, Any]:
+    import torch
+    from ml.training.train_newsclippings_evidence import build_features
+
+    model, weight, baseline, device = _load_evidence_models()
+    features, available = build_features(X, [evidence])
+    with torch.inference_mode():
+        baseline_probability = float(baseline(torch.as_tensor(X, device=device)).softmax(1)[0, 1])
+    if available[0]:
+        evidence_probability = model.predict_proba(features)[0, 1]
+        mismatch_probability = float(weight * evidence_probability + (1 - weight) * baseline_probability)
+        model_type = "evidence"
+        note = "Prediction incorporates the supplied search evidence. Its reliability depends on the relevance of those results."
+    else:
+        mismatch_probability = baseline_probability
+        model_type = "mlp"
+        note = "No usable terms were found in the supplied evidence. The prediction uses the image and caption."
+    label_id = int(mismatch_probability >= 0.5)
+    scores = {"MATCHED": 1 - mismatch_probability, "MISMATCHED": mismatch_probability}
+    return {
+        "label": ID2LABEL[label_id],
+        "label_id": label_id,
+        "confidence": scores[ID2LABEL[label_id]],
+        "cosine_similarity": cos_sim,
+        "all_scores": scores,
+        "model_type": model_type,
+        "processing_status": "ok",
+        "note": note,
+    }
+
+
 def _predict_mlp(X: np.ndarray, cos_sim: float) -> Dict[str, Any]:
     import torch
     with torch.no_grad():
-        logits = _model(torch.tensor(X, dtype=torch.float32).to(_device))
+        xt = torch.tensor(X, dtype=torch.float32, device=_device)
+        if _is_pair_classifier:
+            logits = _model(xt[:, :512], xt[:, 512:1024])
+        else:
+            logits = _model(xt)
         probs = torch.softmax(logits, -1).squeeze().cpu().numpy()
-    label_id = int(np.argmax(probs))
+    label_id = int(probs[1] >= _pair_threshold) if _is_pair_classifier else int(np.argmax(probs))
     return {
         "label": ID2LABEL[label_id],
         "label_id": label_id,

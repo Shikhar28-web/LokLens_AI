@@ -137,21 +137,69 @@ All training scripts support GPU automatically (RTX 4060 — CUDA 12.6, `bfloat1
 .\venv\Scripts\python.exe ml/training/train_fakenewsnet.py --mode all
 ```
 
-### NewsCLIPpings Image-Text Consistency (`PyTorch MLP` + `XGBoost` on CLIP)
+### NewsCLIPpings image–caption consistency
 
-- **Current Test Metrics (7,264 pairs)**:
-  - **PyTorch MLP (`[512, 256]`)**: Accuracy **`72.16%`**, F1 **`0.7214`**, ROC-AUC **`0.7991`**
-  - **XGBoost (`classical`)**: Accuracy **`69.62%`**, F1 **`0.6959`**, ROC-AUC **`0.7776`**
+The baseline uses 1,537 features from normalized CLIP image and text vectors, their signed difference, and their cosine similarity. Training retained 71,027 training pairs and 7,021 validation pairs after excluding overlaps in VisualNews IDs or identical embeddings across splits. The official test split contains 7,264 pairs, evenly divided between `MATCHED` and `MISMATCHED`.
 
-```bash
-# Classical ML (LR / RF / XGB) on 1,537-d fused CLIP embeddings
-.\venv\Scripts\python.exe ml/training/train_newsclippings.py --mode compare
+| Model | Test accuracy | Macro F1 | ROC-AUC |
+|---|---:|---:|---:|
+| Logistic regression | 68.19% | 0.6811 | 0.7533 |
+| Random forest | 65.65% | 0.6565 | 0.7187 |
+| XGBoost | 69.38% | 0.6936 | 0.7774 |
+| MLP used by the image–caption endpoint | 72.92% | 0.7292 | 0.8052 |
+| Standalone evidence classifier | **84.39%** | **0.8439** | **0.9252** |
 
-# MLP classifier
-.\venv\Scripts\python.exe ml/training/train_newsclippings.py --mode mlp
+The standalone model extracts terms from archived caption-search URLs, reverse-image-search URLs, and recognized entities. A gradient-boosted classifier uses lexical overlap and CLIP similarities. Validation selected a blend of 70% evidence-model probability and 30% MLP probability, reaching **84.52% validation accuracy**. When evidence is missing, the prediction comes entirely from the saved MLP. The researchers provide the [archived evidence links and format](https://github.com/S-Abdelnabi/OoC-multi-modal-fc/tree/main/evidence_links).
 
-# Both (with dataset setup)
-.\venv\Scripts\python.exe ml/training/train_newsclippings.py --setup --mode all
+#### Test the saved NewsCLIPpings model
+
+Run from `D:\Projects\Political_lens\backend` in PowerShell. Use the project virtual environment with the ML dependencies and a cached `openai/clip-vit-base-patch32` encoder and processor. For a fresh checkout, supply these local benchmark files:
+
+| Required input | Path relative to `backend` |
+|---|---|
+| Saved classifier and fallback weights | `models/newsclippings_image_text/evidence/{classifier.joblib,baseline_mlp.pt}` |
+| Test annotations | `data/datasets/newsclippings/news_clippings/data/merged_balanced/test.json` |
+| Precomputed image and caption vectors | `data/datasets/newsclippings/news_clippings/embeddings/clip_{image,text}_embeddings/clip_{image,text}_embeddings_test.pkl` (use the same modality in both places) |
+| Archived evidence | `data/datasets/newsclippings/evidence_links/test.json` (upstream filename `links_test.json`) |
+
+```powershell
+$env:HF_HUB_OFFLINE = "1"
+.\venv\Scripts\python.exe -m ml.evaluation.evaluate_newsclippings_evidence
+```
+
+The evaluator loads both saved components, recomputes all test predictions, and prints the metrics. The recorded run classified **6,130/7,264** correctly with **7,232/7,264** pairs containing usable evidence. Its confusion matrix was `[[3062, 570], [564, 3068]]` (actual rows, predicted columns, ordered `MATCHED`, `MISMATCHED`). The stored report is `models/newsclippings_image_text/evidence/results.json`.
+
+For backend regression checks, run `.\venv\Scripts\python.exe -m pytest tests/unit/test_ml_pipeline.py -v`. This exercises the model endpoints and split-isolation checks. The standalone evaluation command above measures the 84.39% model directly.
+
+#### Use search evidence in Swagger
+
+Open `POST /api/ml/image-text-consistency` in Swagger and include an `evidence` object with your image path and caption. In each search result pair, put the image URL first and the page that publishes it second. Include independently identified image entities when available. The API reads terms from the supplied URLs and entity names.
+
+```json
+{
+  "image_path": "test2.jpg",
+  "caption": "Apollo 11 astronaut Buzz Aldrin stands on the Moon in a white spacesuit.",
+  "evidence": {
+    "links_inv_search": [
+      [
+        "https://images-assets.nasa.gov/image/as11-40-5903/as11-40-5903~orig.jpg",
+        "https://commons.wikimedia.org/wiki/File:AS11-40-5903_-_Buzz_Aldrin_by_Neil_Armstrong_(full_frame).jpg"
+      ]
+    ],
+    "entities": ["Buzz Aldrin", "Apollo 11", "Moon"]
+  }
+}
+```
+
+Replace `test2.jpg` with the path to your own Apollo 11 image if needed. Use `links_direct_search` for results from searching the caption. `model_type: "evidence"` confirms the trained evidence classifier ran. Requests without evidence or without usable evidence terms use `model_type: "mlp"` when the MLP loads successfully. The 84.39% result was measured using archived benchmark evidence.
+
+#### Reproduce training
+
+With train, validation, and test embeddings and the three archived evidence files (`train.json`, `val.json`, `test.json`) in place, run the following from `backend`. These commands **write new model artifacts**.
+
+```powershell
+.\venv\Scripts\python.exe -m ml.training.train_newsclippings --mode all
+.\venv\Scripts\python.exe -m ml.training.train_newsclippings_evidence
 ```
 
 ---

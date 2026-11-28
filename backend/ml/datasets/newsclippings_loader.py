@@ -9,6 +9,7 @@ Labels: MATCHED/ORIGINAL (0) | MISMATCHED/FALSIFIED (1)
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import os
@@ -186,10 +187,11 @@ def load_precomputed_embeddings(split: str = "train", local_dir: Optional[str] =
             # Check keys as int or str
             img_vec = img_data.get(img_id) if img_id in img_data else img_data.get(str(img_id))
             txt_vec = txt_data.get(txt_id) if txt_id in txt_data else txt_data.get(str(txt_id))
-            if img_vec is not None and txt_vec is not None:
-                matched_img.append(img_vec)
-                matched_txt.append(txt_vec)
-                valid_labels.append(a["label"])
+            if img_vec is None or txt_vec is None:
+                raise ValueError(f"Missing {split} embedding for image {img_id} or caption {txt_id}")
+            matched_img.append(img_vec)
+            matched_txt.append(txt_vec)
+            valid_labels.append(a["label"])
 
         img_emb = np.array(matched_img, dtype=np.float32)
         txt_emb = np.array(matched_txt, dtype=np.float32)
@@ -252,33 +254,52 @@ def load_all_splits(
     If use_precomputed=False: returns annotation lists for each split.
     """
     if use_precomputed:
-        try:
-            results = []
-            for split in ["train", "val", "test"]:
-                img, txt, labels = load_precomputed_embeddings(split, local_dir)
-                X = build_feature_matrix(img, txt, fusion)
-                results.extend([X, labels])
-            return tuple(results)
-        except FileNotFoundError:
-            logger.info(
-                "Train split still downloading. Using downloaded splits: "
-                "val (5,000 train / 2,024 val) and test (7,264 held-out test)."
-            )
-            img_v, txt_v, lbl_v = load_precomputed_embeddings("val", local_dir)
-            X_v = build_feature_matrix(img_v, txt_v, fusion)
-            img_te, txt_te, lbl_te = load_precomputed_embeddings("test", local_dir)
-            X_te = build_feature_matrix(img_te, txt_te, fusion)
-
-            X_train, y_train = X_v[:5000], lbl_v[:5000]
-            X_val, y_val = X_v[5000:], lbl_v[5000:]
-            X_test, y_test = X_te, lbl_te
-            return X_train, y_train, X_val, y_val, X_test, y_test
+        splits = {name: (matrix, labels) for name, _, matrix, labels
+                  in iter_disjoint_splits(fusion, local_dir)}
+        return (*splits["train"], *splits["val"], *splits["test"])
     else:
         return (
             load_annotations("train", local_dir),
             load_annotations("val", local_dir),
             load_annotations("test", local_dir),
         )
+
+
+def iter_disjoint_splits(fusion="concat+diff+cos", local_dir=None):
+    """Yield split names, original annotation indices, fused features and labels."""
+    from ml.preprocessing.newsclippings_preprocessor import build_feature_matrix as fuse
+
+    heldout_ids = set()
+    heldout_images = set()
+    heldout_captions = set()
+    for split in ("test", "val", "train"):
+        annotations = load_annotations(split, local_dir)
+        img, txt, labels = load_precomputed_embeddings(split, local_dir)
+        if img.shape != txt.shape or img.shape != (len(annotations), 512):
+            raise ValueError(f"Incomplete or invalid {split} embeddings")
+        keep = []
+        image_keys = set()
+        caption_keys = set()
+        ids = set()
+        for i, row in enumerate(annotations):
+            image_key = hashlib.sha256(img[i].tobytes()).digest()
+            caption_key = hashlib.sha256(txt[i].tobytes()).digest()
+            row_ids = {row["id"], row["image_id"]}
+            if (heldout_ids.isdisjoint(row_ids) and image_key not in heldout_images
+                    and caption_key not in heldout_captions):
+                keep.append(i)
+                ids.update(row_ids)
+                image_keys.add(image_key)
+                caption_keys.add(caption_key)
+        heldout_ids.update(ids)
+        heldout_images.update(image_keys)
+        heldout_captions.update(caption_keys)
+        logger.info("%s: retained %d/%d after cross-split checks", split, len(keep), len(labels))
+        # Use the same per-example normalization and fusion as live inference.
+        if fusion == "concat+diff":
+            fusion = "concat+diff+cos"  # historical loader alias
+        X, _ = fuse(img[keep], txt[keep], fusion=fusion, fit=False)
+        yield split, keep, X, labels[keep]
 
 
 def validate_dataset(split: str = "train", local_dir: Optional[str] = None) -> Dict[str, Any]:

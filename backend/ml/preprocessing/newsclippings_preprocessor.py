@@ -43,12 +43,16 @@ def _get_clip(model_name: str = "openai/clip-vit-base-patch32"):
         _CLIP_DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
         logger.info("Loading CLIP model '%s' on %s ...", model_name, _CLIP_DEVICE)
         try:
-            _CLIP_MODEL = CLIPModel.from_pretrained(model_name, local_files_only=True).to(_CLIP_DEVICE)
-            _CLIP_PREPROCESS = CLIPProcessor.from_pretrained(model_name, local_files_only=True)
-        except Exception:
-            _CLIP_MODEL = CLIPModel.from_pretrained(model_name).to(_CLIP_DEVICE)
-            _CLIP_PREPROCESS = CLIPProcessor.from_pretrained(model_name)
-        _CLIP_MODEL.eval()
+            processor = CLIPProcessor.from_pretrained(model_name, local_files_only=True)
+            model = CLIPModel.from_pretrained(model_name, local_files_only=True)
+        except OSError:
+            from huggingface_hub.constants import HF_HUB_OFFLINE
+            if HF_HUB_OFFLINE:
+                raise
+            processor = CLIPProcessor.from_pretrained(model_name)
+            model = CLIPModel.from_pretrained(model_name)
+        _CLIP_PREPROCESS = processor
+        _CLIP_MODEL = model.to(_CLIP_DEVICE).eval()
         logger.info("CLIP model loaded.")
     return _CLIP_MODEL, _CLIP_PREPROCESS, _CLIP_DEVICE
 
@@ -57,6 +61,8 @@ def embed_images_clip(
     image_paths: List[str],
     model_name: str = "openai/clip-vit-base-patch32",
     batch_size: int = 32,
+    *,
+    strict: bool = False,
 ) -> np.ndarray:
     """
     Extract CLIP image embeddings for a list of image file paths.
@@ -78,6 +84,8 @@ def embed_images_clip(
                 img = Image.open(p).convert("RGB")
                 images.append(img)
             except Exception as e:
+                if strict:
+                    raise ValueError(f"Unable to read image: {p}") from e
                 logger.warning("Failed to load image %s: %s", p, e)
                 images.append(Image.new("RGB", (224, 224), color=0))
 

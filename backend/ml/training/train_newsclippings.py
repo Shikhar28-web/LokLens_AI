@@ -30,6 +30,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
+from ml.evaluation.metrics import compute_classification_metrics
 from ml.datasets.newsclippings_loader import load_all_splits, validate_dataset, clone_repo, run_download_script
 from ml.preprocessing.newsclippings_preprocessor import build_feature_matrix, NewsCLIPDataset, ID2LABEL
 
@@ -94,9 +95,10 @@ def train_classical(X_train, y_train, X_val, y_val, X_test, y_test, output_dir: 
             subsample=0.8, colsample_bytree=0.8,
             eval_metric="logloss",
             random_state=SEED, n_jobs=-1, tree_method="hist",
+            device="cuda" if torch.cuda.is_available() else "cpu",
         )
     except ImportError:
-        logger.warning("XGBoost not installed; skipping in classical comparison.")
+        raise RuntimeError("Install XGBoost to train all classical models.")
 
     best_model, best_roc, best_name = None, 0.0, ""
     results = {}
@@ -114,14 +116,24 @@ def train_classical(X_train, y_train, X_val, y_val, X_test, y_test, output_dir: 
                         name, val_acc, val_roc, val_f1)
             results[name] = {"val_accuracy": val_acc, "val_roc_auc": val_roc, "val_f1_weighted": val_f1}
 
+            with open(output_dir / f"{name}.pkl", "wb") as f:
+                pickle.dump(model, f)
+
             if val_roc > best_roc:
                 best_roc = val_roc
                 best_model = (name, model)
                 best_name = name
         except Exception as e:
-            logger.error("Training %s failed: %s", name, e)
+            raise RuntimeError(f"Training {name} failed") from e
 
     logger.info("Best classical model: %s (val ROC-AUC=%.4f)", best_name, best_roc)
+
+    for name in models:
+        with open(output_dir / f"{name}.pkl", "rb") as f:
+            fitted = pickle.load(f)
+        results[name]["test"] = compute_classification_metrics(
+            y_test, fitted.predict(X_test), fitted.predict_proba(X_test), list(ID2LABEL.values())
+        )
 
     best_name_s, best_clf = best_model
     test_preds = best_clf.predict(X_test)
@@ -179,14 +191,14 @@ class MLPClassifier(nn.Module):
         return self.net(x)
 
 
-def train_mlp(X_train, y_train, X_val, y_val, X_test, y_test, output_dir: Path) -> dict:
+def train_mlp(X_train, y_train, X_val, y_val, X_test, y_test, output_dir: Path,
+              *, epochs: int = 30, patience: int = 5) -> dict:
+    from sklearn.metrics import confusion_matrix
     from torch.utils.data import DataLoader
     from sklearn.metrics import accuracy_score, f1_score, roc_auc_score, classification_report
 
-    EPOCHS = 30
     BATCH_SIZE = 256
     LR = 1e-3
-    PATIENCE = 5
 
     device = get_device()
     input_dim = X_train.shape[1]
@@ -208,7 +220,7 @@ def train_mlp(X_train, y_train, X_val, y_val, X_test, y_test, output_dir: Path) 
     best_val_f1, patience_ctr = 0.0, 0
     history = []
 
-    for epoch in range(1, EPOCHS + 1):
+    for epoch in range(1, epochs + 1):
         model.train()
         total_loss = 0.0
         for X_b, y_b in train_loader:
@@ -236,7 +248,7 @@ def train_mlp(X_train, y_train, X_val, y_val, X_test, y_test, output_dir: Path) 
         val_acc = accuracy_score(all_labels, all_preds)
         scheduler.step(1 - val_f1)
         logger.info("[Epoch %d/%d] loss=%.4f | val_acc=%.4f | val_f1=%.4f",
-                    epoch, EPOCHS, avg_loss, val_acc, val_f1)
+                    epoch, epochs, avg_loss, val_acc, val_f1)
         history.append({"epoch": epoch, "loss": avg_loss, "val_acc": val_acc, "val_f1": val_f1})
 
         if val_f1 > best_val_f1:
@@ -245,7 +257,7 @@ def train_mlp(X_train, y_train, X_val, y_val, X_test, y_test, output_dir: Path) 
             torch.save(model.state_dict(), output_dir / "mlp_best.pt")
         else:
             patience_ctr += 1
-            if patience_ctr >= PATIENCE:
+            if patience_ctr >= patience:
                 logger.info("Early stopping at epoch %d", epoch)
                 break
 
@@ -275,7 +287,10 @@ def train_mlp(X_train, y_train, X_val, y_val, X_test, y_test, output_dir: Path) 
         "test_f1_weighted": test_f1_w,
         "test_f1_macro": test_f1_m,
         "test_roc_auc": test_roc,
+        "confusion_matrix": confusion_matrix(all_labels, all_preds).tolist(),
         "input_dim": input_dim,
+        "max_epochs": epochs,
+        "early_stopping_patience": patience,
         "training_history": history,
     }
     with open(output_dir / "mlp_results.json", "w") as f:
@@ -300,7 +315,7 @@ def main():
         format="%(asctime)s [%(levelname)s] %(name)s — %(message)s",
         handlers=[
             logging.StreamHandler(),
-            logging.FileHandler(OUTPUT_DIR / "training.log", mode="w"),
+            logging.FileHandler(OUTPUT_DIR / "training.log", mode="w", encoding="utf-8"),
         ]
     )
     parser = argparse.ArgumentParser()
@@ -331,7 +346,7 @@ def main():
     result = load_all_splits(use_precomputed=True, fusion=FUSION)
     X_train, y_train, X_val, y_val, X_test, y_test = result
 
-    # Apply scaling via build_feature_matrix already done inside loader
+    # Each example is independently normalized and fused.
     logger.info("Feature shapes: train=%s, val=%s, test=%s",
                 X_train.shape, X_val.shape, X_test.shape)
 

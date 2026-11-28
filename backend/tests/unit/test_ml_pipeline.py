@@ -52,6 +52,33 @@ def test_newsclippings_inference():
     assert 0.0 <= res["confidence"] <= 1.0
 
 
+def test_newsclippings_split_isolation(monkeypatch):
+    import numpy as np
+    from ml.datasets import newsclippings_loader as loader
+
+    # Each tuple contains a VisualNews ID, image vector index and caption vector index.
+    rows = {
+        "test": [(10, 0, 1)],
+        "val": [(20, 0, 3), (21, 4, 5)],
+        "train": [(10, 6, 7), (30, 8, 1), (31, 4, 9), (32, 10, 11)],
+    }
+    vectors = np.eye(512, dtype=np.float32)
+
+    def annotations(split, local_dir):
+        return [{"id": rid, "image_id": rid} for rid, _, _ in rows[split]]
+
+    def embeddings(split, local_dir):
+        ids, images, captions = zip(*rows[split])
+        return vectors[list(images)], vectors[list(captions)], np.zeros(len(ids), dtype=int)
+
+    monkeypatch.setattr(loader, "load_annotations", annotations)
+    monkeypatch.setattr(loader, "load_precomputed_embeddings", embeddings)
+    train, _, val, _, test, _ = loader.load_all_splits()
+    for matrix, image, caption in [(train, 10, 11), (val, 4, 5), (test, 0, 1)]:
+        expected = np.r_[vectors[image], vectors[caption], vectors[image] - vectors[caption], 0]
+        np.testing.assert_allclose(matrix, expected[None, :])
+
+
 def test_unified_router():
     from ml.inference.unified_router import get_router
     router = get_router()
