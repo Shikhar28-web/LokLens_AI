@@ -40,6 +40,9 @@ backend/models/
 backend/app/models_cache/
 backend/nltk_data/
 *.safetensors
+video_fake_news/data/
+*.pyc
+__pycache__/
 
 # IDEs
 .idea/

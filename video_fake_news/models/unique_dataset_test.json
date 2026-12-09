@@ -1,0 +1,225 @@
+{
+  "dataset": "angads24/deepfake-video (Google/Jigsaw DeepFakeDetection)",
+  "total_clips": 29,
+  "accuracy": 0.5172413793103449,
+  "balanced_accuracy": 0.5071428571428571,
+  "precision": 0.5,
+  "recall": 0.21428571428571427,
+  "f1": 0.3,
+  "roc_auc": 0.5761904761904761,
+  "confusion_matrix_real_then_fake": [
+    [
+      12,
+      3
+    ],
+    [
+      11,
+      3
+    ]
+  ],
+  "clips": [
+    {
+      "filename": "01__meeting_serious.mp4",
+      "true": "REAL",
+      "predicted": "REAL",
+      "score": 0.0625,
+      "correct": true
+    },
+    {
+      "filename": "01__podium_speech_happy.mp4",
+      "true": "REAL",
+      "predicted": "REAL",
+      "score": 0.0196,
+      "correct": true
+    },
+    {
+      "filename": "01__secret_conversation.mp4",
+      "true": "REAL",
+      "predicted": "REAL",
+      "score": 0.1719,
+      "correct": true
+    },
+    {
+      "filename": "01__talking_against_wall.mp4",
+      "true": "REAL",
+      "predicted": "REAL",
+      "score": 0.3832,
+      "correct": true
+    },
+    {
+      "filename": "01__talking_angry_couch.mp4",
+      "true": "REAL",
+      "predicted": "FAKE",
+      "score": 0.6921,
+      "correct": false
+    },
+    {
+      "filename": "02__meeting_serious.mp4",
+      "true": "REAL",
+      "predicted": "REAL",
+      "score": 0.1047,
+      "correct": true
+    },
+    {
+      "filename": "02__podium_speech_happy.mp4",
+      "true": "REAL",
+      "predicted": "REAL",
+      "score": 0.0502,
+      "correct": true
+    },
+    {
+      "filename": "02__secret_conversation.mp4",
+      "true": "REAL",
+      "predicted": "FAKE",
+      "score": 0.5453,
+      "correct": false
+    },
+    {
+      "filename": "02__talking_against_wall.mp4",
+      "true": "REAL",
+      "predicted": "REAL",
+      "score": 0.0883,
+      "correct": true
+    },
+    {
+      "filename": "02__talking_angry_couch.mp4",
+      "true": "REAL",
+      "predicted": "REAL",
+      "score": 0.1366,
+      "correct": true
+    },
+    {
+      "filename": "03__meeting_serious.mp4",
+      "true": "REAL",
+      "predicted": "REAL",
+      "score": 0.0236,
+      "correct": true
+    },
+    {
+      "filename": "03__podium_speech_happy.mp4",
+      "true": "REAL",
+      "predicted": "REAL",
+      "score": 0.0569,
+      "correct": true
+    },
+    {
+      "filename": "03__secret_conversation.mp4",
+      "true": "REAL",
+      "predicted": "FAKE",
+      "score": 0.6934,
+      "correct": false
+    },
+    {
+      "filename": "03__talking_against_wall.mp4",
+      "true": "REAL",
+      "predicted": "REAL",
+      "score": 0.2052,
+      "correct": true
+    },
+    {
+      "filename": "03__talking_angry_couch.mp4",
+      "true": "REAL",
+      "predicted": "REAL",
+      "score": 0.0282,
+      "correct": true
+    },
+    {
+      "filename": "01_03__podium_speech_happy__480LQD1C.mp4",
+      "true": "FAKE",
+      "predicted": "REAL",
+      "score": 0.0953,
+      "correct": false
+    },
+    {
+      "filename": "01_03__talking_against_wall__JZUXXFRB.mp4",
+      "true": "FAKE",
+      "predicted": "REAL",
+      "score": 0.3009,
+      "correct": false
+    },
+    {
+      "filename": "01_11__meeting_serious__9OM3VE0Y.mp4",
+      "true": "FAKE",
+      "predicted": "REAL",
+      "score": 0.0355,
+      "correct": false
+    },
+    {
+      "filename": "01_11__secret_conversation__4OJNJLOO.mp4",
+      "true": "FAKE",
+      "predicted": "FAKE",
+      "score": 0.5041,
+      "correct": true
+    },
+    {
+      "filename": "02_01__secret_conversation__YVGY8LOK.mp4",
+      "true": "FAKE",
+      "predicted": "REAL",
+      "score": 0.2255,
+      "correct": false
+    },
+    {
+      "filename": "02_06__podium_speech_happy__N8OSN8P6.mp4",
+      "true": "FAKE",
+      "predicted": "REAL",
+      "score": 0.0546,
+      "correct": false
+    },
+    {
+      "filename": "02_06__talking_angry_couch__GH8TGTBS.mp4",
+      "true": "FAKE",
+      "predicted": "REAL",
+      "score": 0.1778,
+      "correct": false
+    },
+    {
+      "filename": "02_06__talking_angry_couch__MKZTXQ2T.mp4",
+      "true": "FAKE",
+      "predicted": "REAL",
+      "score": 0.0376,
+      "correct": false
+    },
+    {
+      "filename": "02_07__meeting_serious__1JCLEEBQ.mp4",
+      "true": "FAKE",
+      "predicted": "REAL",
+      "score": 0.2097,
+      "correct": false
+    },
+    {
+      "filename": "02_12__podium_speech_happy__9D2ZHEKW.mp4",
+      "true": "FAKE",
+      "predicted": "REAL",
+      "score": 0.0338,
+      "correct": false
+    },
+    {
+      "filename": "02_13__podium_speech_happy__2YSYT2N3.mp4",
+      "true": "FAKE",
+      "predicted": "REAL",
+      "score": 0.0695,
+      "correct": false
+    },
+    {
+      "filename": "02_13__secret_conversation__CP5HFV3K.mp4",
+      "true": "FAKE",
+      "predicted": "FAKE",
+      "score": 0.8786,
+      "correct": true
+    },
+    {
+      "filename": "02_15__secret_conversation__MZWH8ATN.mp4",
+      "true": "FAKE",
+      "predicted": "FAKE",
+      "score": 0.8413,
+      "correct": true
+    },
+    {
+      "filename": "02_15__talking_against_wall__HTG660F8.mp4",
+      "true": "FAKE",
+      "predicted": "REAL",
+      "score": 0.1852,
+      "correct": false
+    }
+  ]
+}

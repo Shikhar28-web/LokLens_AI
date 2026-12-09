@@ -283,13 +283,15 @@ def format_hierarchical_layout(valid_words: List[Dict[str, Any]]) -> Tuple[str, 
     total_len = sum(len(w["text"]) for w in valid_words)
     weighted_conf = sum(w["confidence"] * len(w["text"]) for w in valid_words) / max(total_len, 1)
 
-    # 2. Extract verbatim raw text
+    # 2. Extract verbatim raw text (guard against empty-string raw_text keys)
     valid_words_by_scan = sorted(valid_words, key=lambda w: (w.get("block", 0), w["center_y"], w["center_x"]))
     raw_lines_dict: Dict[Tuple[int, int], List[str]] = {}
     for w in valid_words_by_scan:
         blk = w.get("block", 0)
         y_approx = round(w["center_y"] / 20) * 20
-        raw_lines_dict.setdefault((blk, y_approx), []).append(w.get("raw_text", w["text"]))
+        tok = (w.get("raw_text") or w.get("text") or "").strip()
+        if tok:
+            raw_lines_dict.setdefault((blk, y_approx), []).append(tok)
     raw_text = "\n".join(" ".join(tokens) for tokens in raw_lines_dict.values())
 
     # 3. Group words by Tesseract block first
@@ -586,6 +588,7 @@ def extract_text(image_path: str) -> Dict[str, Any]:
             }
 
         grouped_text, raw_text_full, weighted_confidence = format_hierarchical_layout(best_regions)
+        pre_llm_text = grouped_text
 
         # Multilingual-aware LLM OCR post-processing if available
         if len(grouped_text.split()) >= 3:
@@ -613,6 +616,10 @@ Output JSON format:
                     grouped_text = res["cleaned_text"].strip()
             except Exception as e:
                 logger.debug(f"LLM OCR refinement skipped: {e}")
+
+        if not raw_text_full.strip() and (pre_llm_text.strip() or grouped_text.strip()):
+            logger.warning("OCR raw_text_full was empty despite extracted regions; falling back to pre-LLM layout text.")
+            raw_text_full = pre_llm_text if pre_llm_text.strip() else grouped_text
 
         return {
             "status": "SUCCESS",

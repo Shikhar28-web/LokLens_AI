@@ -1,0 +1,135 @@
+{
+  "task_1_ai_video_detection": {
+    "train_samples": 1120,
+    "test_samples": 280,
+    "models": {
+      "logistic_regression": {
+        "test_accuracy": 0.9785714285714285,
+        "test_precision": 0.9855072463768116,
+        "test_recall": 0.9714285714285714,
+        "test_f1": 0.9784172661870504,
+        "test_roc_auc": 0.9987244897959184,
+        "confusion_matrix": [
+          [
+            138,
+            2
+          ],
+          [
+            4,
+            136
+          ]
+        ]
+      },
+      "random_forest": {
+        "test_accuracy": 0.9535714285714286,
+        "test_precision": 0.9635036496350365,
+        "test_recall": 0.9428571428571428,
+        "test_f1": 0.9530685920577617,
+        "test_roc_auc": 0.9927551020408163,
+        "confusion_matrix": [
+          [
+            135,
+            5
+          ],
+          [
+            8,
+            132
+          ]
+        ]
+      },
+      "xgboost": {
+        "test_accuracy": 0.9678571428571429,
+        "test_precision": 0.958041958041958,
+        "test_recall": 0.9785714285714285,
+        "test_f1": 0.9681978798586572,
+        "test_roc_auc": 0.9976020408163265,
+        "confusion_matrix": [
+          [
+            134,
+            6
+          ],
+          [
+            3,
+            137
+          ]
+        ]
+      },
+      "pytorch_residual_mlp": {
+        "test_accuracy": 0.975,
+        "test_precision": 0.9854014598540146,
+        "test_recall": 0.9642857142857143,
+        "test_f1": 0.9747292418772563,
+        "test_roc_auc": 0.9990816326530612,
+        "confusion_matrix": [
+          [
+            138,
+            2
+          ],
+          [
+            5,
+            135
+          ]
+        ],
+        "device": "cuda"
+      }
+    }
+  },
+  "task_2_video_text_consistency": {
+    "train_pairs": 1794,
+    "test_pairs": 450,
+    "models": {
+      "logistic_regression": {
+        "test_accuracy": 0.8688888888888889,
+        "test_precision": 0.8608695652173913,
+        "test_recall": 0.88,
+        "test_f1": 0.8703296703296703,
+        "test_roc_auc": 0.9457382716049383,
+        "confusion_matrix": [
+          [
+            193,
+            32
+          ],
+          [
+            27,
+            198
+          ]
+        ]
+      },
+      "xgboost": {
+        "test_accuracy": 0.9088888888888889,
+        "test_precision": 0.9144144144144144,
+        "test_recall": 0.9022222222222223,
+        "test_f1": 0.9082774049217002,
+        "test_roc_auc": 0.9626864197530864,
+        "confusion_matrix": [
+          [
+            206,
+            19
+          ],
+          [
+            22,
+            203
+          ]
+        ]
+      },
+      "pytorch_residual_mlp": {
+        "test_accuracy": 0.8933333333333333,
+        "test_precision": 0.8702928870292888,
+        "test_recall": 0.9244444444444444,
+        "test_f1": 0.896551724137931,
+        "test_roc_auc": 0.9551604938271604,
+        "confusion_matrix": [
+          [
+            194,
+            31
+          ],
+          [
+            17,
+            208
+          ]
+        ],
+        "device": "cuda"
+      }
+    }
+  }
+}

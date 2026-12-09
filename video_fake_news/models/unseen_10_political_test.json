@@ -1,0 +1,168 @@
+{
+  "unseen_ai_vs_real_accuracy": "10/10 (100.0%)",
+  "unseen_political_consistency_accuracy": "9/10 (90.0%)",
+  "video_authenticity_results": [
+    {
+      "sample_id": "video8506",
+      "source": "MSR-VTT Shard 3 (Unseen)",
+      "true_label": "REAL",
+      "predicted": "REAL",
+      "ai_probability": 0.0,
+      "correct": true
+    },
+    {
+      "sample_id": "video8093",
+      "source": "MSR-VTT Shard 3 (Unseen)",
+      "true_label": "REAL",
+      "predicted": "REAL",
+      "ai_probability": 0.0,
+      "correct": true
+    },
+    {
+      "sample_id": "video9474",
+      "source": "MSR-VTT Shard 3 (Unseen)",
+      "true_label": "REAL",
+      "predicted": "REAL",
+      "ai_probability": 0.0,
+      "correct": true
+    },
+    {
+      "sample_id": "video7940",
+      "source": "MSR-VTT Shard 3 (Unseen)",
+      "true_label": "REAL",
+      "predicted": "REAL",
+      "ai_probability": 0.0,
+      "correct": true
+    },
+    {
+      "sample_id": "video9964",
+      "source": "MSR-VTT Shard 3 (Unseen)",
+      "true_label": "REAL",
+      "predicted": "REAL",
+      "ai_probability": 0.0,
+      "correct": true
+    },
+    {
+      "sample_id": "f65bb41b19f3eb1f",
+      "source": "GenVideos (Unseen idx >= 850)",
+      "true_label": "AI_GENERATED",
+      "predicted": "AI_GENERATED",
+      "ai_probability": 1.0,
+      "correct": true
+    },
+    {
+      "sample_id": "733d0061a45c022a",
+      "source": "GenVideos (Unseen idx >= 850)",
+      "true_label": "AI_GENERATED",
+      "predicted": "AI_GENERATED",
+      "ai_probability": 1.0,
+      "correct": true
+    },
+    {
+      "sample_id": "8832e086742d19c4",
+      "source": "GenVideos (Unseen idx >= 850)",
+      "true_label": "AI_GENERATED",
+      "predicted": "AI_GENERATED",
+      "ai_probability": 1.0,
+      "correct": true
+    },
+    {
+      "sample_id": "f36be31c069d6535",
+      "source": "GenVideos (Unseen idx >= 850)",
+      "true_label": "AI_GENERATED",
+      "predicted": "AI_GENERATED",
+      "ai_probability": 1.0,
+      "correct": true
+    },
+    {
+      "sample_id": "3f5ccab860de1c80",
+      "source": "GenVideos (Unseen idx >= 850)",
+      "true_label": "AI_GENERATED",
+      "predicted": "AI_GENERATED",
+      "ai_probability": 1.0,
+      "correct": true
+    }
+  ],
+  "political_consistency_results": [
+    {
+      "video_id": "video8506",
+      "tested_caption": "a cbs morning newscast",
+      "true_consistency": "MATCHED",
+      "predicted": "MATCHED",
+      "match_probability": 0.989,
+      "correct": true
+    },
+    {
+      "video_id": "video8506",
+      "tested_caption": "Thousands of protesters clash with riot police outside Parliament in London",
+      "true_consistency": "MISMATCHED",
+      "predicted": "MISMATCHED",
+      "match_probability": 0.0718,
+      "correct": true
+    },
+    {
+      "video_id": "video8093",
+      "tested_caption": "a clip from a newsy show",
+      "true_consistency": "MATCHED",
+      "predicted": "MATCHED",
+      "match_probability": 0.9568,
+      "correct": true
+    },
+    {
+      "video_id": "video8093",
+      "tested_caption": "Prime Minister announces emergency nationwide banking freeze on live TV",
+      "true_consistency": "MISMATCHED",
+      "predicted": "MATCHED",
+      "match_probability": 0.7082,
+      "correct": false
+    },
+    {
+      "video_id": "video9474",
+      "tested_caption": "a man discussing the three branches of the government",
+      "true_consistency": "MATCHED",
+      "predicted": "MATCHED",
+      "match_probability": 0.9163,
+      "correct": true
+    },
+    {
+      "video_id": "video9474",
+      "tested_caption": "Satellite footage confirms missile launch near border during midnight drill",
+      "true_consistency": "MISMATCHED",
+      "predicted": "MISMATCHED",
+      "match_probability": 0.0702,
+      "correct": true
+    },
+    {
+      "video_id": "video7940",
+      "tested_caption": "a female newscaster discusses donald trump ina studio",
+      "true_consistency": "MATCHED",
+      "predicted": "MATCHED",
+      "match_probability": 0.9832,
+      "correct": true
+    },
+    {
+      "video_id": "video7940",
+      "tested_caption": "Supreme Court strikes down federal election law in landmark 5-4 ruling",
+      "true_consistency": "MISMATCHED",
+      "predicted": "MISMATCHED",
+      "match_probability": 0.4953,
+      "correct": true
+    },
+    {
+      "video_id": "video9964",
+      "tested_caption": "a infowars segment with larry nichols",
+      "true_consistency": "MATCHED",
+      "predicted": "MATCHED",
+      "match_probability": 0.9915,
+      "correct": true
+    },
+    {
+      "video_id": "video9964",
+      "tested_caption": "Leaked Pentagon briefing shows secret UFO summit in Geneva",
+      "true_consistency": "MISMATCHED",
+      "predicted": "MISMATCHED",
+      "match_probability": 0.4968,
+      "correct": true
+    }
+  ]
+}

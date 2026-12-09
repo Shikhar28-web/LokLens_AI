@@ -1,0 +1,4439 @@
+{
+  "selected_model": "linear",
+  "feature_version": 2,
+  "threshold": 0.5,
+  "counts": {
+    "train": 1987,
+    "validation": 553,
+    "test": 540,
+    "external_test": 20
+  },
+  "validation": {
+    "linear": {
+      "original": {
+        "CivicBench": {
+          "videos": 57,
+          "accuracy": 0.9473684210526315,
+          "balanced_accuracy": 0.9485111662531017,
+          "roc_auc": 0.9801488833746899,
+          "confusion_matrix_real_then_generated": [
+            [
+              29,
+              2
+            ],
+            [
+              1,
+              25
+            ]
+          ]
+        },
+        "ComGenVid": {
+          "videos": 151,
+          "accuracy": 0.8211920529801324,
+          "balanced_accuracy": 0.8091699891264952,
+          "roc_auc": 0.8996013048205872,
+          "confusion_matrix_real_then_generated": [
+            [
+              78,
+              11
+            ],
+            [
+              16,
+              46
+            ]
+          ]
+        },
+        "DeepFakeDetection": {
+          "videos": 21,
+          "accuracy": 0.42857142857142855,
+          "balanced_accuracy": 0.6470588235294118,
+          "roc_auc": 0.38235294117647056,
+          "confusion_matrix_real_then_generated": [
+            [
+              5,
+              12
+            ],
+            [
+              0,
+              4
+            ]
+          ]
+        },
+        "RealOrFake": {
+          "videos": 324,
+          "accuracy": 0.904320987654321,
+          "balanced_accuracy": 0.904320987654321,
+          "roc_auc": 0.9674211248285322,
+          "confusion_matrix_real_then_generated": [
+            [
+              147,
+              15
+            ],
+            [
+              16,
+              146
+            ]
+          ]
+        }
+      },
+      "jpeg": {
+        "CivicBench": {
+          "videos": 57,
+          "accuracy": 0.8245614035087719,
+          "balanced_accuracy": 0.8232009925558312,
+          "roc_auc": 0.9367245657568238,
+          "confusion_matrix_real_then_generated": [
+            [
+              26,
+              5
+            ],
+            [
+              5,
+              21
+            ]
+          ]
+        },
+        "ComGenVid": {
+          "videos": 151,
+          "accuracy": 0.8278145695364238,
+          "balanced_accuracy": 0.8196810438564697,
+          "roc_auc": 0.8983327292497282,
+          "confusion_matrix_real_then_generated": [
+            [
+              77,
+              12
+            ],
+            [
+              14,
+              48
+            ]
+          ]
+        },
+        "DeepFakeDetection": {
+          "videos": 21,
+          "accuracy": 0.38095238095238093,
+          "balanced_accuracy": 0.42647058823529416,
+          "roc_auc": 0.35294117647058826,
+          "confusion_matrix_real_then_generated": [
+            [
+              6,
+              11
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        "RealOrFake": {
+          "videos": 324,
+          "accuracy": 0.7993827160493827,
+          "balanced_accuracy": 0.7993827160493827,
+          "roc_auc": 0.9056546258192348,
+          "confusion_matrix_real_then_generated": [
+            [
+              120,
+              42
+            ],
+            [
+              23,
+              139
+            ]
+          ]
+        }
+      }
+    },
+    "trees": {
+      "original": {
+        "CivicBench": {
+          "videos": 57,
+          "accuracy": 0.8596491228070176,
+          "balanced_accuracy": 0.8678660049627791,
+          "roc_auc": 0.9640198511166254,
+          "confusion_matrix_real_then_generated": [
+            [
+              24,
+              7
+            ],
+            [
+              1,
+              25
+            ]
+          ]
+        },
+        "ComGenVid": {
+          "videos": 151,
+          "accuracy": 0.8410596026490066,
+          "balanced_accuracy": 0.8162377673069953,
+          "roc_auc": 0.931134469010511,
+          "confusion_matrix_real_then_generated": [
+            [
+              85,
+              4
+            ],
+            [
+              20,
+              42
+            ]
+          ]
+        },
+        "DeepFakeDetection": {
+          "videos": 21,
+          "accuracy": 0.38095238095238093,
+          "balanced_accuracy": 0.6176470588235294,
+          "roc_auc": 0.3529411764705882,
+          "confusion_matrix_real_then_generated": [
+            [
+              4,
+              13
+            ],
+            [
+              0,
+              4
+            ]
+          ]
+        },
+        "RealOrFake": {
+          "videos": 324,
+          "accuracy": 0.8333333333333334,
+          "balanced_accuracy": 0.8333333333333333,
+          "roc_auc": 0.9150281969212011,
+          "confusion_matrix_real_then_generated": [
+            [
+              134,
+              28
+            ],
+            [
+              26,
+              136
+            ]
+          ]
+        }
+      },
+      "jpeg": {
+        "CivicBench": {
+          "videos": 57,
+          "accuracy": 0.8421052631578947,
+          "balanced_accuracy": 0.8486352357320099,
+          "roc_auc": 0.9367245657568238,
+          "confusion_matrix_real_then_generated": [
+            [
+              24,
+              7
+            ],
+            [
+              2,
+              24
+            ]
+          ]
+        },
+        "ComGenVid": {
+          "videos": 151,
+          "accuracy": 0.8344370860927153,
+          "balanced_accuracy": 0.8326386371873867,
+          "roc_auc": 0.9305907937658572,
+          "confusion_matrix_real_then_generated": [
+            [
+              75,
+              14
+            ],
+            [
+              11,
+              51
+            ]
+          ]
+        },
+        "DeepFakeDetection": {
+          "videos": 21,
+          "accuracy": 0.23809523809523808,
+          "balanced_accuracy": 0.3382352941176471,
+          "roc_auc": 0.25,
+          "confusion_matrix_real_then_generated": [
+            [
+              3,
+              14
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        "RealOrFake": {
+          "videos": 324,
+          "accuracy": 0.7283950617283951,
+          "balanced_accuracy": 0.7283950617283951,
+          "roc_auc": 0.8568053650358178,
+          "confusion_matrix_real_then_generated": [
+            [
+              95,
+              67
+            ],
+            [
+              21,
+              141
+            ]
+          ]
+        }
+      }
+    },
+    "boosted": {
+      "original": {
+        "CivicBench": {
+          "videos": 57,
+          "accuracy": 0.8596491228070176,
+          "balanced_accuracy": 0.8647642679900744,
+          "roc_auc": 0.9565756823821339,
+          "confusion_matrix_real_then_generated": [
+            [
+              25,
+              6
+            ],
+            [
+              2,
+              24
+            ]
+          ]
+        },
+        "ComGenVid": {
+          "videos": 151,
+          "accuracy": 0.8410596026490066,
+          "balanced_accuracy": 0.8211308445088801,
+          "roc_auc": 0.9414642986589344,
+          "confusion_matrix_real_then_generated": [
+            [
+              83,
+              6
+            ],
+            [
+              18,
+              44
+            ]
+          ]
+        },
+        "DeepFakeDetection": {
+          "videos": 21,
+          "accuracy": 0.38095238095238093,
+          "balanced_accuracy": 0.5220588235294118,
+          "roc_auc": 0.3970588235294118,
+          "confusion_matrix_real_then_generated": [
+            [
+              5,
+              12
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        "RealOrFake": {
+          "videos": 324,
+          "accuracy": 0.8518518518518519,
+          "balanced_accuracy": 0.8518518518518519,
+          "roc_auc": 0.9291647614692883,
+          "confusion_matrix_real_then_generated": [
+            [
+              136,
+              26
+            ],
+            [
+              22,
+              140
+            ]
+          ]
+        }
+      },
+      "jpeg": {
+        "CivicBench": {
+          "videos": 57,
+          "accuracy": 0.8596491228070176,
+          "balanced_accuracy": 0.8647642679900744,
+          "roc_auc": 0.9528535980148883,
+          "confusion_matrix_real_then_generated": [
+            [
+              25,
+              6
+            ],
+            [
+              2,
+              24
+            ]
+          ]
+        },
+        "ComGenVid": {
+          "videos": 151,
+          "accuracy": 0.8741721854304636,
+          "balanced_accuracy": 0.8736861181587532,
+          "roc_auc": 0.9603117071402681,
+          "confusion_matrix_real_then_generated": [
+            [
+              78,
+              11
+            ],
+            [
+              8,
+              54
+            ]
+          ]
+        },
+        "DeepFakeDetection": {
+          "videos": 21,
+          "accuracy": 0.2857142857142857,
+          "balanced_accuracy": 0.2720588235294118,
+          "roc_auc": 0.22058823529411767,
+          "confusion_matrix_real_then_generated": [
+            [
+              5,
+              12
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        "RealOrFake": {
+          "videos": 324,
+          "accuracy": 0.7685185185185185,
+          "balanced_accuracy": 0.7685185185185185,
+          "roc_auc": 0.870713305898491,
+          "confusion_matrix_real_then_generated": [
+            [
+              104,
+              58
+            ],
+            [
+              17,
+              145
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "test_by_dataset": {
+    "CivicBench": {
+      "videos": 51,
+      "accuracy": 0.9019607843137255,
+      "balanced_accuracy": 0.8990683229813665,
+      "roc_auc": 0.951863354037267,
+      "confusion_matrix_real_then_generated": [
+        [
+          26,
+          2
+        ],
+        [
+          3,
+          20
+        ]
+      ]
+    },
+    "ComGenVid": {
+      "videos": 80,
+      "accuracy": 0.8375,
+      "balanced_accuracy": 0.8375,
+      "roc_auc": 0.926875,
+      "confusion_matrix_real_then_generated": [
+        [
+          35,
+          5
+        ],
+        [
+          8,
+          32
+        ]
+      ]
+    },
+    "DeepFakeDetection": {
+      "videos": 53,
+      "accuracy": 0.37735849056603776,
+      "balanced_accuracy": 0.36979166666666663,
+      "roc_auc": 0.31994047619047616,
+      "confusion_matrix_real_then_generated": [
+        [
+          13,
+          19
+        ],
+        [
+          14,
+          7
+        ]
+      ]
+    },
+    "RealOrFake": {
+      "videos": 356,
+      "accuracy": 0.9382022471910112,
+      "balanced_accuracy": 0.9382022471910112,
+      "roc_auc": 0.9838719858603711,
+      "confusion_matrix_real_then_generated": [
+        [
+          166,
+          12
+        ],
+        [
+          10,
+          168
+        ]
+      ]
+    }
+  },
+  "test_overall": {
+    "videos": 540,
+    "accuracy": 0.8648148148148148,
+    "balanced_accuracy": 0.8648607831292219,
+    "roc_auc": 0.928675380306442,
+    "confusion_matrix_real_then_generated": [
+      [
+        240,
+        38
+      ],
+      [
+        35,
+        227
+      ]
+    ]
+  },
+  "jpeg_test_by_dataset": {
+    "CivicBench": {
+      "videos": 51,
+      "accuracy": 0.8235294117647058,
+      "balanced_accuracy": 0.8237577639751552,
+      "roc_auc": 0.9083850931677019,
+      "confusion_matrix_real_then_generated": [
+        [
+          23,
+          5
+        ],
+        [
+          4,
+          19
+        ]
+      ]
+    },
+    "ComGenVid": {
+      "videos": 80,
+      "accuracy": 0.8625,
+      "balanced_accuracy": 0.8625,
+      "roc_auc": 0.9299999999999999,
+      "confusion_matrix_real_then_generated": [
+        [
+          34,
+          6
+        ],
+        [
+          5,
+          35
+        ]
+      ]
+    },
+    "DeepFakeDetection": {
+      "videos": 53,
+      "accuracy": 0.33962264150943394,
+      "balanced_accuracy": 0.31398809523809523,
+      "roc_auc": 0.2470238095238095,
+      "confusion_matrix_real_then_generated": [
+        [
+          14,
+          18
+        ],
+        [
+          17,
+          4
+        ]
+      ]
+    },
+    "RealOrFake": {
+      "videos": 356,
+      "accuracy": 0.8426966292134831,
+      "balanced_accuracy": 0.8426966292134832,
+      "roc_auc": 0.9479232420148971,
+      "confusion_matrix_real_then_generated": [
+        [
+          138,
+          40
+        ],
+        [
+          16,
+          162
+        ]
+      ]
+    }
+  },
+  "split_counts": {
+    "CivicBench": {
+      "test": 51,
+      "train": 213,
+      "validation": 57,
+      "external_test": 20
+    },
+    "ComGenVid": {
+      "train": 329,
+      "validation": 151,
+      "test": 80
+    },
+    "DeepFakeDetection": {
+      "train": 125,
+      "validation": 21,
+      "test": 53
+    },
+    "RealOrFake": {
+      "train": 1320,
+      "validation": 324,
+      "test": 356
+    }
+  },
+  "test_clips": [
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_5c83739dafe07004d53f.mp4",
+      "group": "6eokrw6_bjU",
+      "label": 0,
+      "ai_score": 0.07280785590410233
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_8ac481cdf2a6dc40303d.mp4",
+      "group": "YwmUgVrUJ4I",
+      "label": 0,
+      "ai_score": 0.01062505692243576
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_c2de456b8661eabb3df9.mp4",
+      "group": "GnwKcpfr_ng",
+      "label": 0,
+      "ai_score": 0.8561877012252808
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_b8d8890458a9c5cebb4c.mp4",
+      "group": "TvBsaMgqh5s",
+      "label": 0,
+      "ai_score": 0.03859772905707359
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_0b94f8f957514115f074.mp4",
+      "group": "MrQd1zUVRUM",
+      "label": 0,
+      "ai_score": 0.007464941591024399
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_50adc45af39cc443dcfc.mp4",
+      "group": "lFdg5CWMTt0",
+      "label": 0,
+      "ai_score": 0.09891600161790848
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_4518cb819b35ac4d4f96.mp4",
+      "group": "xBW_uR3kGr4",
+      "label": 0,
+      "ai_score": 0.003112190403044224
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_014b50061ff7c244aa88.mp4",
+      "group": "6QbhfbLUtQs",
+      "label": 0,
+      "ai_score": 0.006006985902786255
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_0e3f705bad58d89f7eb4.mp4",
+      "group": "dtn0PuxgfkM",
+      "label": 0,
+      "ai_score": 0.9460574388504028
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_31bff4f02e6f5e5aa1f0.mp4",
+      "group": "gbbRwBZuhzI",
+      "label": 0,
+      "ai_score": 0.04482435807585716
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_eae835be25ba65b06f29.mp4",
+      "group": "dEn5E-TNezw",
+      "label": 0,
+      "ai_score": 0.008025887422263622
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_eb4f5d716f1f571c7372.mp4",
+      "group": "Kqb-mmkEWqU",
+      "label": 0,
+      "ai_score": 0.8886895179748535
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_87a531b48d131d1223d8.mp4",
+      "group": "gXVaC3gBWbc",
+      "label": 0,
+      "ai_score": 0.03218553587794304
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_ec823239f7a2b9f3928c.mp4",
+      "group": "jlahRlo4jlU",
+      "label": 0,
+      "ai_score": 0.14458514750003815
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_aea11e73228a55192be2.mp4",
+      "group": "s9TklvyLFyI",
+      "label": 0,
+      "ai_score": 0.004273350350558758
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_f33188d4a250b9554ce8.mp4",
+      "group": "9LSuyLyuUiM",
+      "label": 0,
+      "ai_score": 1.1640720003924798e-05
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_67f5c1ad0405e39b356b.mp4",
+      "group": "i3cHNObcEh8",
+      "label": 0,
+      "ai_score": 0.00641136197373271
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_4f2de11f1b2b97e2f874.mp4",
+      "group": "iarsmqA3dck",
+      "label": 0,
+      "ai_score": 0.020569151267409325
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_f4583c797ee0d772890f.mp4",
+      "group": "XNV7hKVu-Xg",
+      "label": 0,
+      "ai_score": 0.004784602206200361
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_84aeff24934acbc63f59.mp4",
+      "group": "MJoxGpEswOI",
+      "label": 0,
+      "ai_score": 0.7041466236114502
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_86833016afc93ac3e483.mp4",
+      "group": "OVEe1DMsOq0",
+      "label": 0,
+      "ai_score": 0.018570752814412117
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_f09b8c802bfa747a93c6.mp4",
+      "group": "qeKX-N1nKiM",
+      "label": 0,
+      "ai_score": 0.00011388138227630407
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_1f5c01ab8f3f3ca74a76.mp4",
+      "group": "ficwZQYmRLE",
+      "label": 0,
+      "ai_score": 0.0031279916875064373
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_e9ce22a9fe17c4c81a2b.mp4",
+      "group": "uy0HNWto0UY",
+      "label": 0,
+      "ai_score": 0.4244486093521118
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_c833ea9164fbe8d0cfec.mp4",
+      "group": "71soiLO6I9U",
+      "label": 0,
+      "ai_score": 0.03479435667395592
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_424d58ffbac49a6b30e5.mp4",
+      "group": "q-JHcsqJXWY",
+      "label": 0,
+      "ai_score": 0.03189433366060257
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_ba216060c0e346e2ca84.mp4",
+      "group": "gHyXstpe_N8",
+      "label": 0,
+      "ai_score": 0.7186504602432251
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_36a7e32f322b39067174.mp4",
+      "group": "zSPBC8EO6dY",
+      "label": 0,
+      "ai_score": 0.00014980182459112257
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_2c0f8eb760f2f9a22702.mp4",
+      "group": "rw9h_574HxE",
+      "label": 0,
+      "ai_score": 0.14653900265693665
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_f7cfc90deb8a6b637cac.mp4",
+      "group": "DcDYRpa34W8",
+      "label": 0,
+      "ai_score": 0.35708504915237427
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_ceae2a73493c57dec430.mp4",
+      "group": "cWOPC2kt_IA",
+      "label": 0,
+      "ai_score": 0.002701004035770893
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_10afa2d4418d3d690216.mp4",
+      "group": "XOAgUVVwKEA",
+      "label": 0,
+      "ai_score": 0.010677370242774487
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_edd7bbd6f3f9e017c1e7.mp4",
+      "group": "b97TK8XVLHE",
+      "label": 0,
+      "ai_score": 0.011809964664280415
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_9a33b1c6a305b4e837b5.mp4",
+      "group": "oFUsn1owAbs",
+      "label": 0,
+      "ai_score": 0.11350522190332413
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_095b1f19661d579f01d4.mp4",
+      "group": "R3a9r8qFlhQ",
+      "label": 0,
+      "ai_score": 0.0010757758282124996
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_6889e8846893d2cd7def.mp4",
+      "group": "LjimLwAhAOQ",
+      "label": 0,
+      "ai_score": 0.17443381249904633
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_bf7b4183fe42a69bce19.mp4",
+      "group": "kEGmZDpZ_RE",
+      "label": 0,
+      "ai_score": 0.07762940227985382
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_10961d9f34c0414fd402.mp4",
+      "group": "74tRCYS_534",
+      "label": 0,
+      "ai_score": 0.4334295690059662
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_d7c89820cc81b2781409.mp4",
+      "group": "ghynaoVNwZc",
+      "label": 0,
+      "ai_score": 0.0007831245893612504
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_518deacdc946cf178121.mp4",
+      "group": "BE_uxYK9uz0",
+      "label": 0,
+      "ai_score": 0.015024426393210888
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_9f3d03511a0658628fe9.mp4",
+      "group": "myhorus_147210941%2Fmd.mp4",
+      "label": 1,
+      "ai_score": 0.987511396408081
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_a13b498bd086623c4663.mp4",
+      "group": "palm23_watermarked.mp4",
+      "label": 1,
+      "ai_score": 0.24408526718616486
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_5c1e84249df7ec0be693.mp4",
+      "group": "dneil_929288206%2Fmd.mp4",
+      "label": 1,
+      "ai_score": 0.6209346652030945
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_9f12f42749b9afebb772.mp4",
+      "group": "tteokbokki_1_537988682%2Fmd.mp4",
+      "label": 1,
+      "ai_score": 0.26621970534324646
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_249b9d9a5d1eb308a440.mp4",
+      "group": "kfcowgirl_500423045%2Fmd.mp4",
+      "label": 1,
+      "ai_score": 0.8305169939994812
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_62a377301fdcb25f0396.mp4",
+      "group": "serch___97101344%2Fmd.mp4",
+      "label": 1,
+      "ai_score": 0.8877458572387695
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_45f99999c3faf728e4d3.mp4",
+      "group": "halon3_433256855%2Fmd.mp4",
+      "label": 1,
+      "ai_score": 0.9195200800895691
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_0dc0f51179071200e46a.mp4",
+      "group": "shinebrite_624640796%2Fmd.mp4",
+      "label": 1,
+      "ai_score": 0.9992019534111023
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_5797aa1744f5ad535684.mp4",
+      "group": "xpventures_743616111%2Fmd.mp4",
+      "label": 1,
+      "ai_score": 0.9669091701507568
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_b5910ebd0b3b27f78d4c.mp4",
+      "group": "aadeseveruz_88242328%2Fmd.mp4",
+      "label": 1,
+      "ai_score": 0.9620513916015625
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_b92be52cc0ff5ced722c.mp4",
+      "group": "madoriens_314305618%2Fmd.mp4",
+      "label": 1,
+      "ai_score": 0.927357017993927
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_739b5fa896bc14631699.mp4",
+      "group": "bonjouryentinglai_437714217%2Fmd.mp4",
+      "label": 1,
+      "ai_score": 0.7588731646537781
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_4a054d0460805f4016e8.mp4",
+      "group": "bonesmx_768572567%2Fmd.mp4",
+      "label": 1,
+      "ai_score": 0.06965731829404831
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_ca3c37e42d3ddb960b9e.mp4",
+      "group": "theboord_15165532%2Fmd.mp4",
+      "label": 1,
+      "ai_score": 0.7599693536758423
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_fc4c187114d75c5813cd.mp4",
+      "group": "hemak_723498806%2Fmd.mp4",
+      "label": 1,
+      "ai_score": 0.7072263956069946
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_1cf05668d63906a66047.mp4",
+      "group": "ericbinek_280719355%2Fmd.mp4",
+      "label": 1,
+      "ai_score": 0.33175328373908997
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_2a48df94cd0f51f38c77.mp4",
+      "group": "tmcxtl_292103937%2Fmd.mp4",
+      "label": 1,
+      "ai_score": 0.3985355794429779
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_40d5eee86c6460ab9f1d.mp4",
+      "group": "deepk_689250595%2Fmd.mp4",
+      "label": 1,
+      "ai_score": 0.44825613498687744
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_4eefd78fb1c3816ba474.mp4",
+      "group": "chris-is-agile_293885078%2Fmd.mp4",
+      "label": 1,
+      "ai_score": 0.7809749245643616
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_e164f377299f0040b896.mp4",
+      "group": "poormedguy_520398330%2Fmd.mp4",
+      "label": 1,
+      "ai_score": 0.8569182753562927
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_da4bf2a16e895b0a09a1.mp4",
+      "group": "646c73fc-e815-5ac0-859d-62664d5b1ca1.mp4",
+      "label": 1,
+      "ai_score": 0.9845519661903381
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_853011163ac044db7874.mp4",
+      "group": "c84eeee2-a423-5829-898a-9a0e8dd1af9d.mp4",
+      "label": 1,
+      "ai_score": 0.17409636080265045
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_792f3554ed423aa93e03.mp4",
+      "group": "063d099c-54ed-5d60-a04d-c412e5cd07dd.mp4",
+      "label": 1,
+      "ai_score": 0.9798275232315063
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_91237c97a76338cd8c0c.mp4",
+      "group": "ae22d239-86bf-545a-8e54-4e11f0ae5f3c.mp4",
+      "label": 1,
+      "ai_score": 0.8385791182518005
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_78f8626c3503ec51f81c.mp4",
+      "group": "2ae68ca7-6022-589a-9e02-792f3c2a86ce.mp4",
+      "label": 1,
+      "ai_score": 0.9435327649116516
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_00cdbaa9a9508e37a2b0.mp4",
+      "group": "a1b2c619-c55e-55da-971f-57b981e74ce4.mp4",
+      "label": 1,
+      "ai_score": 0.8236474394798279
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_b8474a9f0a20e57a0d20.mp4",
+      "group": "5a9dbd83-8c2f-500f-b49b-e9bb3fca99ff.mp4",
+      "label": 1,
+      "ai_score": 0.9205920696258545
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_39c9cf54f780bc7240b9.mp4",
+      "group": "4d5f3f55-9123-584f-8271-77a613c740d7.mp4",
+      "label": 1,
+      "ai_score": 0.8654321432113647
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_4f452a91d80457cce571.mp4",
+      "group": "8f5511af-9c99-59ba-8859-37a87175e171.mp4",
+      "label": 1,
+      "ai_score": 0.9894185662269592
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_ab961f3e09c38ddc330b.mp4",
+      "group": "552089fd-dc50-5689-9f8d-b2a16ccd5247.mp4",
+      "label": 1,
+      "ai_score": 0.9787207841873169
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_e9cebf6b16b3e5362529.mp4",
+      "group": "61fb31bf-d5cb-5776-b10c-b71446d841f2.mp4",
+      "label": 1,
+      "ai_score": 0.9587390422821045
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_9536fbe409d158764d05.mp4",
+      "group": "3096cf20-cd88-5b4d-bea6-61746776ff67.mp4",
+      "label": 1,
+      "ai_score": 0.965502917766571
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_aa39df323e71dd91c1de.mp4",
+      "group": "85d2ce41-04b5-5183-8bff-23dd1fd6ab23.mp4",
+      "label": 1,
+      "ai_score": 0.9639204144477844
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_52944963606e5138caae.mp4",
+      "group": "a1137e8a-e6dc-53aa-88eb-8526024c0113.mp4",
+      "label": 1,
+      "ai_score": 0.937478244304657
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_f6621f573e6b58837a9a.mp4",
+      "group": "64c7f11a-9830-5662-9c54-a7319faab623.mp4",
+      "label": 1,
+      "ai_score": 0.8924257755279541
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_3f776f40679e8cd5b687.mp4",
+      "group": "e8f53cab-7743-57fb-ae27-b2e9e5216417.mp4",
+      "label": 1,
+      "ai_score": 0.6018966436386108
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_c4ff617efe4e8de2344e.mp4",
+      "group": "34cc20ca-155a-500f-93cf-c312e643255c.mp4",
+      "label": 1,
+      "ai_score": 0.6175839304924011
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_e7d157b844fcbc4af7b7.mp4",
+      "group": "4f60e815-e1fd-56fa-b58f-9d99cbc36177.mp4",
+      "label": 1,
+      "ai_score": 0.9954582452774048
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_2b94495e6ca5976aeb8b.mp4",
+      "group": "ef0bed58-1823-5a67-b738-677f2360c299.mp4",
+      "label": 1,
+      "ai_score": 0.9946756362915039
+    },
+    {
+      "dataset": "ComGenVid",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\comgen_b1142650f50d0a38747d.mp4",
+      "group": "7d25a5db-cf77-58f9-b4c8-ce7d120dd1d7.mp4",
+      "label": 1,
+      "ai_score": 0.2419949322938919
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\27855dcc39b1bfa5c2f2.mp4",
+      "group": "amphibious_military",
+      "label": 1,
+      "ai_score": 0.9900771379470825
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\244bb4550fc1f3b60943.mp4",
+      "group": "amphibious_military",
+      "label": 0,
+      "ai_score": 0.06691256910562515
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\0b3bfa816ea31ac30afe.mp4",
+      "group": "amphibious_military",
+      "label": 1,
+      "ai_score": 0.6687721014022827
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\4c98acc3a47085ce3165.mp4",
+      "group": "amphibious_military",
+      "label": 0,
+      "ai_score": 0.023626459762454033
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\e5078773de6ab98a912c.mp4",
+      "group": "arrow_hit_giant_balloons",
+      "label": 1,
+      "ai_score": 0.9961347579956055
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\9f55bf1b6634fa9162fd.mp4",
+      "group": "arrow_hit_giant_balloons",
+      "label": 0,
+      "ai_score": 0.18234439194202423
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\cc5b853f9cfbcc45493b.mp4",
+      "group": "artillery_carrier",
+      "label": 1,
+      "ai_score": 0.8863808512687683
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\b42a92a45db4c78f9f3c.mp4",
+      "group": "artillery_carrier",
+      "label": 0,
+      "ai_score": 0.038748130202293396
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\9860d07ee7d3a0b7ebbf.mp4",
+      "group": "artillery_carrier",
+      "label": 1,
+      "ai_score": 0.4604954421520233
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\ed63b319d2fe0a4070e7.mp4",
+      "group": "artillery_carrier",
+      "label": 0,
+      "ai_score": 0.0037227817811071873
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\c619981445266c1c0fd3.mp4",
+      "group": "artistic_gymnastics_paris",
+      "label": 1,
+      "ai_score": 0.7473568320274353
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\5a19a478349493c81e34.mp4",
+      "group": "artistic_gymnastics_paris",
+      "label": 0,
+      "ai_score": 0.15926524996757507
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\92dd3db2ea53692a989e.mp4",
+      "group": "bald_eagle_walking",
+      "label": 1,
+      "ai_score": 0.982390284538269
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\d25e598609f21f8c409c.mp4",
+      "group": "bald_eagle_walking",
+      "label": 0,
+      "ai_score": 0.14010415971279144
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\176f6dfe93c1c6cc7ac9.mp4",
+      "group": "barge",
+      "label": 1,
+      "ai_score": 0.9992064833641052
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\07772b26b34898ec645c.mp4",
+      "group": "barge",
+      "label": 0,
+      "ai_score": 0.1355006992816925
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\c04529528abbc0abbbe4.mp4",
+      "group": "barge",
+      "label": 1,
+      "ai_score": 0.8551757335662842
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\cc151ac6801b8016596a.mp4",
+      "group": "barge",
+      "label": 0,
+      "ai_score": 0.0074959974735975266
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\ebef5da28ff0d56c421b.mp4",
+      "group": "bear_climbing_tree",
+      "label": 1,
+      "ai_score": 0.96695476770401
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\346fdf9adbc9e88c335d.mp4",
+      "group": "bear_climbing_tree",
+      "label": 0,
+      "ai_score": 0.28684914112091064
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\68758bfbc1981f99841a.mp4",
+      "group": "black_myth_slide",
+      "label": 1,
+      "ai_score": 0.999992847442627
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\e05e32e54016bd8f8e46.mp4",
+      "group": "black_myth_slide",
+      "label": 0,
+      "ai_score": 0.04188702255487442
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\a203ac0cdf1470599568.mp4",
+      "group": "black_myth_wukong",
+      "label": 1,
+      "ai_score": 0.9459373354911804
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\43f0fcade93e2a210f50.mp4",
+      "group": "black_myth_wukong",
+      "label": 0,
+      "ai_score": 0.07426601648330688
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\a24d9e5c089a64b3589c.mp4",
+      "group": "break_dancing",
+      "label": 1,
+      "ai_score": 0.8661289811134338
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\1143df5ba3568b3a1b4a.mp4",
+      "group": "break_dancing",
+      "label": 0,
+      "ai_score": 0.06072455272078514
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\4249536c3e9a4af917b2.mp4",
+      "group": "bullet_test",
+      "label": 1,
+      "ai_score": 0.9113854765892029
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\e54f7590444fa4cca680.mp4",
+      "group": "bullet_test",
+      "label": 0,
+      "ai_score": 0.08075100183486938
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\6297ad1fbecf73c72319.mp4",
+      "group": "camera_360_rotation",
+      "label": 1,
+      "ai_score": 0.9921284914016724
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\4a15ee8a5741cfccabcd.mp4",
+      "group": "camera_360_rotation",
+      "label": 0,
+      "ai_score": 0.071283258497715
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\c16101def8ea957ae4f1.mp4",
+      "group": "camouflage",
+      "label": 1,
+      "ai_score": 0.9749699234962463
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\d7b698fa8374c8e62642.mp4",
+      "group": "camouflage",
+      "label": 0,
+      "ai_score": 0.04568171873688698
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\af2669fba87dc890f612.mp4",
+      "group": "cargo_ship",
+      "label": 1,
+      "ai_score": 0.9398108720779419
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\0a8582c1313455cfe6fa.mp4",
+      "group": "cargo_ship",
+      "label": 0,
+      "ai_score": 0.35794252157211304
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\3bacae0bec93803820cc.mp4",
+      "group": "cat_fight",
+      "label": 1,
+      "ai_score": 0.9347074031829834
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\cb7fbcaaa6d5f651bcb2.mp4",
+      "group": "cat_fight",
+      "label": 0,
+      "ai_score": 7.006546366028488e-05
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\4bbf8a9fd55ac2e7a826.mp4",
+      "group": "container_loading",
+      "label": 1,
+      "ai_score": 0.35366731882095337
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\3900b369e70e6402cc0c.mp4",
+      "group": "container_loading",
+      "label": 0,
+      "ai_score": 0.10012130439281464
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\8ec0460d753063bed39d.mp4",
+      "group": "container_loading",
+      "label": 1,
+      "ai_score": 0.9207391738891602
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\a2a9030e6d07dd134e3e.mp4",
+      "group": "container_loading",
+      "label": 0,
+      "ai_score": 0.19509312510490417
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\e6cd1516a8434ebe49ca.mp4",
+      "group": "crystal_grow",
+      "label": 1,
+      "ai_score": 0.8406094312667847
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\fa0eaf3949471362be42.mp4",
+      "group": "crystal_grow",
+      "label": 0,
+      "ai_score": 0.27269887924194336
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\60bb862b75924e505054.mp4",
+      "group": "cycling",
+      "label": 1,
+      "ai_score": 0.4042533040046692
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\60253d6f480b4161ccbd.mp4",
+      "group": "cycling",
+      "label": 0,
+      "ai_score": 0.005589272826910019
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\a3a5ee33519b688ce7c6.mp4",
+      "group": "downfall_hitler_facial_expression_details",
+      "label": 1,
+      "ai_score": 0.9766155481338501
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\6e6b3585c9f77a90b45d.mp4",
+      "group": "downfall_hitler_facial_expression_details",
+      "label": 0,
+      "ai_score": 0.19965793192386627
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\02f99b3134a97317187f.mp4",
+      "group": "dunkirk",
+      "label": 1,
+      "ai_score": 0.9994128942489624
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\5e90f8070567d3b22bf0.mp4",
+      "group": "dunkirk",
+      "label": 0,
+      "ai_score": 0.15253637731075287
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\833006040c5b18f5dcf3.mp4",
+      "group": "environmental_biological_growth_fungal_growth",
+      "label": 1,
+      "ai_score": 0.9941885471343994
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\47863fea0982a6b2d969.mp4",
+      "group": "environmental_biological_growth_fungal_growth",
+      "label": 0,
+      "ai_score": 0.5052051544189453
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\12478a78ff0081226dc7.mp4",
+      "group": "environmental_biome_landscape_desert_dune",
+      "label": 1,
+      "ai_score": 0.9727951288223267
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\845b001dc2e27d0c0a5f.mp4",
+      "group": "environmental_biome_landscape_desert_dune",
+      "label": 0,
+      "ai_score": 0.030010025948286057
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\175848451136e57726db.mp4",
+      "group": "environmental_biome_landscape_desert_dune",
+      "label": 1,
+      "ai_score": 0.9855800867080688
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\06cb0cc4815dc728dd23.mp4",
+      "group": "environmental_biome_landscape_desert_dune",
+      "label": 0,
+      "ai_score": 0.02834613434970379
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\e89771100fd834acd9d8.mp4",
+      "group": "environmental_fire_atmospheric_smoke",
+      "label": 1,
+      "ai_score": 0.9917355179786682
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\668098a51d231a83e0de.mp4",
+      "group": "environmental_fire_atmospheric_smoke",
+      "label": 0,
+      "ai_score": 0.0870683342218399
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\103449fe9b27b74903a7.mp4",
+      "group": "environmental_fire_atmospheric_smoke",
+      "label": 1,
+      "ai_score": 0.9761732220649719
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\be487fa53c468ab05c3b.mp4",
+      "group": "environmental_fire_atmospheric_smoke",
+      "label": 0,
+      "ai_score": 0.005503518506884575
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\ba6689ec7c43cdd604a2.mp4",
+      "group": "environmental_fire_ember_fall",
+      "label": 1,
+      "ai_score": 0.8127462267875671
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\b23b6be3834c3468c8a8.mp4",
+      "group": "environmental_fire_ember_fall",
+      "label": 0,
+      "ai_score": 0.23938916623592377
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\cd982aa3b7d06de80c3c.mp4",
+      "group": "environmental_fire_ember_fall",
+      "label": 1,
+      "ai_score": 0.9733883142471313
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\82cfe92476f0435510f7.mp4",
+      "group": "environmental_fire_ember_fall",
+      "label": 0,
+      "ai_score": 0.27476951479911804
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\7fb94ba71efb92e1a911.mp4",
+      "group": "environmental_fire_industrial_sparks",
+      "label": 1,
+      "ai_score": 0.9996243715286255
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\e45e88d2f2fe6b1e10b5.mp4",
+      "group": "environmental_fire_industrial_sparks",
+      "label": 0,
+      "ai_score": 0.041600845754146576
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\59dd29772bcd1eb801f2.mp4",
+      "group": "environmental_fire_industrial_sparks",
+      "label": 1,
+      "ai_score": 0.9997753500938416
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\fa733b167c608ddc93f9.mp4",
+      "group": "environmental_fire_industrial_sparks",
+      "label": 0,
+      "ai_score": 0.07891236245632172
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\9a6cabfd936844d73ebe.mp4",
+      "group": "environmental_geological_geothermal_activity",
+      "label": 1,
+      "ai_score": 0.9891697764396667
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\343305e8588bf2694b64.mp4",
+      "group": "environmental_geological_geothermal_activity",
+      "label": 0,
+      "ai_score": 0.030904924497008324
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\f248000d7702f3e7eee9.mp4",
+      "group": "environmental_geological_geothermal_activity",
+      "label": 1,
+      "ai_score": 0.8456071615219116
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\736ad03b82499734d2b8.mp4",
+      "group": "environmental_geological_geothermal_activity",
+      "label": 0,
+      "ai_score": 0.01543610729277134
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\c7c39b2cb56ba13d02df.mp4",
+      "group": "environmental_geological_volcanic_lava",
+      "label": 1,
+      "ai_score": 0.9214999079704285
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\1f4244671eee6a75f44a.mp4",
+      "group": "environmental_geological_volcanic_lava",
+      "label": 0,
+      "ai_score": 0.19101175665855408
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\d4848b9e0526c8a95397.mp4",
+      "group": "environmental_geological_volcanic_lava",
+      "label": 1,
+      "ai_score": 0.9775655269622803
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\58a2d603254b358edb81.mp4",
+      "group": "environmental_geological_volcanic_lava",
+      "label": 0,
+      "ai_score": 0.7265279293060303
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\7c74faa64ffc8f04656d.mp4",
+      "group": "environmental_natural_water_ocean_waves",
+      "label": 1,
+      "ai_score": 0.9601513147354126
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\9a6199d8a91caf9a08b2.mp4",
+      "group": "environmental_natural_water_ocean_waves",
+      "label": 0,
+      "ai_score": 0.1548660844564438
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\20f9cf50799cb8a64032.mp4",
+      "group": "environmental_seasonal_change_spring_blossom",
+      "label": 1,
+      "ai_score": 0.8409817814826965
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\7b21bd1b88c020b5f9a0.mp4",
+      "group": "environmental_seasonal_change_spring_blossom",
+      "label": 0,
+      "ai_score": 0.08025799691677094
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\970e799815c4299b4a3c.mp4",
+      "group": "environmental_seasonal_change_spring_blossom",
+      "label": 1,
+      "ai_score": 0.9924458861351013
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\4965a5b08891e5703e2a.mp4",
+      "group": "environmental_seasonal_change_spring_blossom",
+      "label": 0,
+      "ai_score": 0.2508246898651123
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\27aa20563b21162f5a0b.mp4",
+      "group": "environmental_underground_environment_lava_tube",
+      "label": 1,
+      "ai_score": 0.9293092489242554
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\75133f1b8aa7461f5bbd.mp4",
+      "group": "environmental_underground_environment_lava_tube",
+      "label": 0,
+      "ai_score": 0.041144292801618576
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\cc998604fbf97349c28f.mp4",
+      "group": "environmental_urban_environment_ambient_traffic",
+      "label": 1,
+      "ai_score": 0.9345284700393677
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\2f827b67771b86ce1b9f.mp4",
+      "group": "environmental_urban_environment_ambient_traffic",
+      "label": 0,
+      "ai_score": 0.1949400156736374
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\00b1bb44a8ff07e84f9d.mp4",
+      "group": "environmental_urban_environment_ambient_traffic",
+      "label": 1,
+      "ai_score": 0.16538868844509125
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\804afbef6d46636cf1b6.mp4",
+      "group": "environmental_urban_environment_ambient_traffic",
+      "label": 0,
+      "ai_score": 0.029885539785027504
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\81b05605efba93df14c9.mp4",
+      "group": "environmental_weather_fog",
+      "label": 1,
+      "ai_score": 0.9835689663887024
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\d30ce4b7efe24f319fe3.mp4",
+      "group": "environmental_weather_fog",
+      "label": 0,
+      "ai_score": 0.1595994234085083
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\596c9973422b43635e2c.mp4",
+      "group": "environmental_weather_fog",
+      "label": 1,
+      "ai_score": 0.982907235622406
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\f1674c98f91ed9c22d21.mp4",
+      "group": "environmental_weather_fog",
+      "label": 0,
+      "ai_score": 0.12951427698135376
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\9ad57031706d21b43de8.mp4",
+      "group": "environmental_weather_mist",
+      "label": 1,
+      "ai_score": 0.813930094242096
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\8d80e3851f639eb2e889.mp4",
+      "group": "environmental_weather_mist",
+      "label": 0,
+      "ai_score": 0.031603600829839706
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\f6182a45cda99ac12728.mp4",
+      "group": "environmental_weather_mist",
+      "label": 1,
+      "ai_score": 0.9825283288955688
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\10302a4c5e7ea81ce1b1.mp4",
+      "group": "environmental_weather_mist",
+      "label": 0,
+      "ai_score": 0.057320013642311096
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\c139e3ad828d1d6b3cd9.mp4",
+      "group": "environmental_weather_sleet",
+      "label": 1,
+      "ai_score": 0.827204167842865
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\61cfd5a8b993ccfc83ff.mp4",
+      "group": "environmental_weather_sleet",
+      "label": 0,
+      "ai_score": 0.01560792326927185
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\786b17bc998dfbde5f3e.mp4",
+      "group": "environmental_weather_thunderstorm",
+      "label": 1,
+      "ai_score": 0.926533579826355
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\47875399457421eb5cf4.mp4",
+      "group": "environmental_weather_thunderstorm",
+      "label": 0,
+      "ai_score": 0.013993333093822002
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\6c94b49ef73f209ab017.mp4",
+      "group": "environmental_weather_thunderstorm",
+      "label": 1,
+      "ai_score": 0.842104434967041
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\e0a1465ebc8e463f5bee.mp4",
+      "group": "environmental_weather_thunderstorm",
+      "label": 0,
+      "ai_score": 0.10509298741817474
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\8f4e78e05f6b85b16a91.mp4",
+      "group": "face_and_mirror",
+      "label": 1,
+      "ai_score": 0.12013073265552521
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\993d1769ea8bde35d990.mp4",
+      "group": "face_and_mirror",
+      "label": 0,
+      "ai_score": 0.0005931318155489862
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\1bf3091ce88b0586b199.mp4",
+      "group": "facial_body_nba_dunk",
+      "label": 1,
+      "ai_score": 0.9935856461524963
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\8ba4bff484565c48edad.mp4",
+      "group": "facial_body_nba_dunk",
+      "label": 0,
+      "ai_score": 0.5001303553581238
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\e1597979266af941ea53.mp4",
+      "group": "facial_movement_dota",
+      "label": 1,
+      "ai_score": 0.9110432863235474
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\0d23edcd3e87651a5881.mp4",
+      "group": "facial_movement_dota",
+      "label": 0,
+      "ai_score": 0.009581610560417175
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\2df6b2dc7777e15faa9c.mp4",
+      "group": "first_person_skydiving_easier",
+      "label": 1,
+      "ai_score": 0.9965356588363647
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\0dadf19899739fa86a06.mp4",
+      "group": "first_person_skydiving_easier",
+      "label": 0,
+      "ai_score": 0.0011094127548858523
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\1f2cf58e5d5c89e3bdad.mp4",
+      "group": "first_person_volleyball",
+      "label": 1,
+      "ai_score": 0.9855330586433411
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\a735ca3974e08617a1fd.mp4",
+      "group": "first_person_volleyball",
+      "label": 0,
+      "ai_score": 0.03187108039855957
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\14524f6231d7b9171e02.mp4",
+      "group": "fish_counting_birds",
+      "label": 1,
+      "ai_score": 0.9931710958480835
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\5aa1b82eb4019ed9ca6c.mp4",
+      "group": "fish_counting_birds",
+      "label": 0,
+      "ai_score": 0.3090466856956482
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\fb58d55f0b3358ea5301.mp4",
+      "group": "forklift_fails_funny",
+      "label": 1,
+      "ai_score": 0.9542286396026611
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\7fefe383be89921baba4.mp4",
+      "group": "forklift_fails_funny",
+      "label": 0,
+      "ai_score": 0.033763788640499115
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\e8486259ca38b8d83db8.mp4",
+      "group": "freight_train",
+      "label": 1,
+      "ai_score": 0.5190513134002686
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\47d60ff7522b63dc32fe.mp4",
+      "group": "freight_train",
+      "label": 0,
+      "ai_score": 0.00019758853886742145
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\9465bea4e2b39a9e5af8.mp4",
+      "group": "freight_train",
+      "label": 1,
+      "ai_score": 0.9114392399787903
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\37c5da9bb20694d26cd1.mp4",
+      "group": "freight_train",
+      "label": 0,
+      "ai_score": 0.013981028459966183
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\5bd2a7fef5f52f20b2f8.mp4",
+      "group": "gondola_lift",
+      "label": 1,
+      "ai_score": 0.07244116067886353
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\2336b1bef3ac7831e41b.mp4",
+      "group": "gondola_lift",
+      "label": 0,
+      "ai_score": 0.0021003226283937693
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\0ad1b03a29fbf2599b53.mp4",
+      "group": "gymnastics",
+      "label": 1,
+      "ai_score": 0.7979968786239624
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\08d00e56ce7f2d783a30.mp4",
+      "group": "gymnastics",
+      "label": 0,
+      "ai_score": 0.0009821249404922128
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\b6fe64bcb57f8ef58c84.mp4",
+      "group": "hammer_throw",
+      "label": 1,
+      "ai_score": 0.9902254939079285
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\369a7f918bd43484554e.mp4",
+      "group": "hammer_throw",
+      "label": 0,
+      "ai_score": 0.12393598258495331
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\8d57cb35c9dba89f1cf6.mp4",
+      "group": "highway_driving",
+      "label": 1,
+      "ai_score": 0.8302753567695618
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\5142ef80aa60a5c5b6ca.mp4",
+      "group": "highway_driving",
+      "label": 0,
+      "ai_score": 0.05250844359397888
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\3c101a865f536f4d2443.mp4",
+      "group": "highway_driving",
+      "label": 1,
+      "ai_score": 0.9439589381217957
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\8d1608d94347a1a48c5b.mp4",
+      "group": "highway_driving",
+      "label": 0,
+      "ai_score": 0.006935484241694212
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\bb361fb823521998f94c.mp4",
+      "group": "horse_drawn_carriage",
+      "label": 1,
+      "ai_score": 0.9966933727264404
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\8effd0f3f1baf97a86b3.mp4",
+      "group": "horse_drawn_carriage",
+      "label": 0,
+      "ai_score": 0.006359953433275223
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\8b160ab4ef7966638883.mp4",
+      "group": "horse_drawn_carriage",
+      "label": 1,
+      "ai_score": 0.9972797632217407
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\486cf717686c8ef82772.mp4",
+      "group": "horse_drawn_carriage",
+      "label": 0,
+      "ai_score": 0.0029143430292606354
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\e451d60ecca752c38325.mp4",
+      "group": "hot_blooded_top_battle",
+      "label": 1,
+      "ai_score": 0.22851718962192535
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\cf55ff3aff40045fd6aa.mp4",
+      "group": "hot_blooded_top_battle",
+      "label": 0,
+      "ai_score": 0.009814992547035217
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\b5929dc7b47749c38eea.mp4",
+      "group": "human_audience_and_spectating_booing",
+      "label": 1,
+      "ai_score": 0.9459187388420105
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\5c30420057b81735ea3a.mp4",
+      "group": "human_audience_and_spectating_booing",
+      "label": 0,
+      "ai_score": 0.2921596169471741
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\80f6f0cc9ff5e8f41ade.mp4",
+      "group": "human_audience_and_spectating_standing_ovation",
+      "label": 1,
+      "ai_score": 0.9886089563369751
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\4ee4c6d212878ef015f2.mp4",
+      "group": "human_audience_and_spectating_standing_ovation",
+      "label": 0,
+      "ai_score": 0.3781075179576874
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\c6370b2cad59a8a0907d.mp4",
+      "group": "human_audience_and_spectating_standing_ovation",
+      "label": 1,
+      "ai_score": 0.972149133682251
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\7f31db364eb891a2da5b.mp4",
+      "group": "human_audience_and_spectating_standing_ovation",
+      "label": 0,
+      "ai_score": 0.3612949252128601
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\e57e6aa3bbc85f85209c.mp4",
+      "group": "human_diy_and_making_3d_printing_hobby",
+      "label": 1,
+      "ai_score": 0.9941668510437012
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\4045b1533392cdc76db6.mp4",
+      "group": "human_diy_and_making_3d_printing_hobby",
+      "label": 0,
+      "ai_score": 0.054501790553331375
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\7d62dd0995f0cafc073c.mp4",
+      "group": "human_diy_and_making_wall_painting_home",
+      "label": 1,
+      "ai_score": 0.9954973459243774
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\b470f62b1db1e170765d.mp4",
+      "group": "human_diy_and_making_wall_painting_home",
+      "label": 0,
+      "ai_score": 0.1566879153251648
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\6cc36bf0849a1ee3f360.mp4",
+      "group": "human_diy_and_making_wall_painting_home",
+      "label": 1,
+      "ai_score": 0.9724574089050293
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\4260baac5101517f7866.mp4",
+      "group": "human_diy_and_making_wall_painting_home",
+      "label": 0,
+      "ai_score": 0.01982763223350048
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\a673eaba0500725c57bf.mp4",
+      "group": "human_diy_and_making_woodworking_home",
+      "label": 1,
+      "ai_score": 0.929052472114563
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\5a3ab39e65964cea69d7.mp4",
+      "group": "human_diy_and_making_woodworking_home",
+      "label": 0,
+      "ai_score": 0.01653238572180271
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\83da4b243c8291eaf87e.mp4",
+      "group": "human_diy_and_making_woodworking_home",
+      "label": 1,
+      "ai_score": 0.9825623035430908
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\165f0c060db41a410298.mp4",
+      "group": "human_diy_and_making_woodworking_home",
+      "label": 0,
+      "ai_score": 0.015557311475276947
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\5f55dffbaa3bb707bf98.mp4",
+      "group": "human_domestic_home_gardening",
+      "label": 1,
+      "ai_score": 0.6171495914459229
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\69682d5813fbeada2d2a.mp4",
+      "group": "human_domestic_home_gardening",
+      "label": 0,
+      "ai_score": 0.08507341146469116
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\5b18c49624ba3a346f70.mp4",
+      "group": "human_domestic_home_gardening",
+      "label": 1,
+      "ai_score": 0.8593279123306274
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\08daaef7e2ea56b70298.mp4",
+      "group": "human_domestic_home_gardening",
+      "label": 0,
+      "ai_score": 0.01586991176009178
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\3b73cbb1e61f18a9fad9.mp4",
+      "group": "human_exercise_rehab_exercise",
+      "label": 1,
+      "ai_score": 0.9726616740226746
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\e1981fcd2af85cbbcef6.mp4",
+      "group": "human_exercise_rehab_exercise",
+      "label": 0,
+      "ai_score": 0.09068038314580917
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\6d1f42a976c59b3085bf.mp4",
+      "group": "human_exercise_rowing_machine",
+      "label": 1,
+      "ai_score": 0.925616443157196
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\4cb0506c2db91d0653b4.mp4",
+      "group": "human_exercise_rowing_machine",
+      "label": 0,
+      "ai_score": 0.08311685919761658
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\e339b68c841afa80cad4.mp4",
+      "group": "human_intimate_moments_couple_walking",
+      "label": 1,
+      "ai_score": 0.9953600764274597
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\5793e016fd3bf08d6942.mp4",
+      "group": "human_intimate_moments_couple_walking",
+      "label": 0,
+      "ai_score": 0.26203083992004395
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\bbea32977ed77346b811.mp4",
+      "group": "human_intimate_moments_couple_walking",
+      "label": 1,
+      "ai_score": 0.8386294841766357
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\bd2fbe7dab5d2e79a396.mp4",
+      "group": "human_intimate_moments_couple_walking",
+      "label": 0,
+      "ai_score": 0.08605273813009262
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\0e30cc33fc7bbef842d9.mp4",
+      "group": "human_learning_a_skill_driving_lesson_as_student",
+      "label": 1,
+      "ai_score": 0.9978506565093994
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\a21d8c454b1b013d2d90.mp4",
+      "group": "human_learning_a_skill_driving_lesson_as_student",
+      "label": 0,
+      "ai_score": 0.0033775127958506346
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\0cba97ce1b21eec23bfe.mp4",
+      "group": "human_learning_a_skill_language_class_as_student",
+      "label": 1,
+      "ai_score": 0.9916730523109436
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\0b05c33fee68ef559e28.mp4",
+      "group": "human_learning_a_skill_language_class_as_student",
+      "label": 0,
+      "ai_score": 0.19509752094745636
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\64e8026254919eea50b6.mp4",
+      "group": "human_learning_a_skill_language_class_as_student",
+      "label": 1,
+      "ai_score": 0.9180377125740051
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\d9f9a18102406c86b763.mp4",
+      "group": "human_learning_a_skill_language_class_as_student",
+      "label": 0,
+      "ai_score": 0.023931117728352547
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\619fa67e5cc0ebe15d7f.mp4",
+      "group": "human_life_milestones_job_interview",
+      "label": 1,
+      "ai_score": 0.9784836769104004
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\6c58b04d4b9995927e72.mp4",
+      "group": "human_life_milestones_job_interview",
+      "label": 0,
+      "ai_score": 0.18692819774150848
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\f468e369f3e1fcb2ca71.mp4",
+      "group": "human_music_making_conducting",
+      "label": 1,
+      "ai_score": 0.9376586079597473
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\30b430e741668a6ed358.mp4",
+      "group": "human_music_making_conducting",
+      "label": 0,
+      "ai_score": 0.01712636649608612
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\e3247e6fe6fdce46a38e.mp4",
+      "group": "human_music_making_studio_recording_session",
+      "label": 1,
+      "ai_score": 0.9964951872825623
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\2dfe982785aab06113ce.mp4",
+      "group": "human_music_making_studio_recording_session",
+      "label": 0,
+      "ai_score": 0.052200816571712494
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\7d498f02559695c1202e.mp4",
+      "group": "human_parenting_feeding_baby",
+      "label": 1,
+      "ai_score": 0.7809391617774963
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\6c3dc0d6bdf441584cfa.mp4",
+      "group": "human_parenting_feeding_baby",
+      "label": 0,
+      "ai_score": 0.004576917737722397
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\2ce86cdac21d1ff5f543.mp4",
+      "group": "human_parenting_feeding_baby",
+      "label": 1,
+      "ai_score": 0.9979910850524902
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\354de27f169eb8ac4505.mp4",
+      "group": "human_parenting_feeding_baby",
+      "label": 0,
+      "ai_score": 0.004925786051899195
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\df9a4c90f16f9ebf30e3.mp4",
+      "group": "human_parenting_swaddling",
+      "label": 1,
+      "ai_score": 0.6967686414718628
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\7e6212ab794f468e14d6.mp4",
+      "group": "human_parenting_swaddling",
+      "label": 0,
+      "ai_score": 0.007667950354516506
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\46176b9ecf6afd85b1c5.mp4",
+      "group": "human_public_events_sports_spectating",
+      "label": 1,
+      "ai_score": 0.9994503855705261
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\514784e51d82f6769f0b.mp4",
+      "group": "human_public_events_sports_spectating",
+      "label": 0,
+      "ai_score": 0.514969527721405
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\dee6df76623d10aa2a9a.mp4",
+      "group": "human_shopping_checkout",
+      "label": 1,
+      "ai_score": 0.9462413191795349
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\29b54d5eb6425f313f30.mp4",
+      "group": "human_shopping_checkout",
+      "label": 0,
+      "ai_score": 0.05954332277178764
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\76214e875f9dab84b581.mp4",
+      "group": "human_spiritual_practice_meditation",
+      "label": 1,
+      "ai_score": 0.8967261910438538
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\a37e8104624bb1733739.mp4",
+      "group": "human_spiritual_practice_meditation",
+      "label": 0,
+      "ai_score": 0.11317575722932816
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\fdf3b0630ddf45603f61.mp4",
+      "group": "human_spiritual_practice_meditation",
+      "label": 1,
+      "ai_score": 0.9983526468276978
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\d1db15a124f7c82eb0c1.mp4",
+      "group": "human_spiritual_practice_meditation",
+      "label": 0,
+      "ai_score": 0.40502506494522095
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\684916aec2a926e5ee8a.mp4",
+      "group": "human_spiritual_practice_worship_service",
+      "label": 1,
+      "ai_score": 0.8104238510131836
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\6a712e67751ebcc87d48.mp4",
+      "group": "human_spiritual_practice_worship_service",
+      "label": 0,
+      "ai_score": 0.5551775097846985
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\65a0781d6282999d04a8.mp4",
+      "group": "human_spiritual_practice_worship_service",
+      "label": 1,
+      "ai_score": 0.9868214726448059
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\c1b06e606a653caf0a86.mp4",
+      "group": "human_spiritual_practice_worship_service",
+      "label": 0,
+      "ai_score": 0.66707843542099
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\b855c2401c366b902eed.mp4",
+      "group": "humpback_whale_breach",
+      "label": 1,
+      "ai_score": 0.9881265163421631
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\69342b08728d3fc59c6a.mp4",
+      "group": "humpback_whale_breach",
+      "label": 0,
+      "ai_score": 0.6005130410194397
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\b87db0a277a8894e7240.mp4",
+      "group": "hurling",
+      "label": 1,
+      "ai_score": 0.9212427735328674
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\3df2e6fd71fe506cbd7e.mp4",
+      "group": "hurling",
+      "label": 0,
+      "ai_score": 0.24645492434501648
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\f749908a48bd0660c4f6.mp4",
+      "group": "hydrofoil",
+      "label": 1,
+      "ai_score": 0.9921312928199768
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\54bbb2ac725d667d3edf.mp4",
+      "group": "hydrofoil",
+      "label": 0,
+      "ai_score": 0.10084867477416992
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\3b752fd917fba80d4012.mp4",
+      "group": "insect_flight",
+      "label": 1,
+      "ai_score": 0.991511881351471
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\55f42a7f397e9a1ef7a0.mp4",
+      "group": "insect_flight",
+      "label": 0,
+      "ai_score": 0.3420305848121643
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\42d45efb1a0201f1e7fa.mp4",
+      "group": "lacrosse_motion",
+      "label": 1,
+      "ai_score": 0.298423707485199
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\2ee3ad16d8a63514232c.mp4",
+      "group": "lacrosse_motion",
+      "label": 0,
+      "ai_score": 0.0014497897354885936
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\a21694f11457a43aae52.mp4",
+      "group": "leaves_falling",
+      "label": 1,
+      "ai_score": 0.903896689414978
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\749c1f66aa38cf2d7572.mp4",
+      "group": "leaves_falling",
+      "label": 0,
+      "ai_score": 0.9014598727226257
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\766b62cfe5b8f7c3e89c.mp4",
+      "group": "lebrongg",
+      "label": 1,
+      "ai_score": 0.9253529906272888
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\dde4c0f1049749fda61a.mp4",
+      "group": "lebrongg",
+      "label": 0,
+      "ai_score": 0.17632292211055756
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\0fcbb9b04b47b890c680.mp4",
+      "group": "light_bulb",
+      "label": 1,
+      "ai_score": 0.9998244643211365
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\9d67be1a1bffe719afe8.mp4",
+      "group": "light_bulb",
+      "label": 0,
+      "ai_score": 0.08863819390535355
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\ef036ac9261e0a391356.mp4",
+      "group": "logging_hauler",
+      "label": 1,
+      "ai_score": 0.9988840222358704
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\d6ae6a5b50ff47bace15.mp4",
+      "group": "logging_hauler",
+      "label": 0,
+      "ai_score": 0.04699341207742691
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\a6892f8d2829f3069e18.mp4",
+      "group": "logging_hauler",
+      "label": 1,
+      "ai_score": 0.960357129573822
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\1f32bebe941c311ed732.mp4",
+      "group": "logging_hauler",
+      "label": 0,
+      "ai_score": 0.3462689220905304
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\a6f91661ea07763d273b.mp4",
+      "group": "magnet_floating",
+      "label": 1,
+      "ai_score": 0.9824150204658508
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\3f23dad387bebd1bd4a1.mp4",
+      "group": "magnet_floating",
+      "label": 0,
+      "ai_score": 0.03661968931555748
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\03067e3860639ad6a970.mp4",
+      "group": "magnets_attaching",
+      "label": 1,
+      "ai_score": 0.9321081638336182
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\19f2bcf6deaa4f8bb93f.mp4",
+      "group": "magnets_attaching",
+      "label": 0,
+      "ai_score": 0.016475491225719452
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\36181cc0a458ed7c6df5.mp4",
+      "group": "many_mirrors",
+      "label": 1,
+      "ai_score": 0.9932782053947449
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\bdb38b5ecec2ab313b2f.mp4",
+      "group": "many_mirrors",
+      "label": 0,
+      "ai_score": 0.0782683789730072
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\a662b242e905141e8f7f.mp4",
+      "group": "masking_rapid_background_motion",
+      "label": 1,
+      "ai_score": 0.787133514881134
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\39ec1d2235d7f1dbbd02.mp4",
+      "group": "masking_rapid_background_motion",
+      "label": 0,
+      "ai_score": 0.0015136913862079382
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\77de6994eaac06a512a4.mp4",
+      "group": "migration",
+      "label": 1,
+      "ai_score": 0.9885491728782654
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\c04f40fc07efea35e8fb.mp4",
+      "group": "migration",
+      "label": 0,
+      "ai_score": 0.04288936033844948
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\8c484de589158876780f.mp4",
+      "group": "migration",
+      "label": 1,
+      "ai_score": 0.7923017144203186
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\86f6354692b6fe57dfc8.mp4",
+      "group": "migration",
+      "label": 0,
+      "ai_score": 0.004416663199663162
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\ce543b094d3d6904ba71.mp4",
+      "group": "migration",
+      "label": 1,
+      "ai_score": 0.998751163482666
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\b9b5842c83bccb8e3c41.mp4",
+      "group": "migration",
+      "label": 0,
+      "ai_score": 0.28233644366264343
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\5af124bd59dd634dc7e1.mp4",
+      "group": "move_back",
+      "label": 1,
+      "ai_score": 0.7930141091346741
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\431628784bde361ce898.mp4",
+      "group": "move_back",
+      "label": 0,
+      "ai_score": 0.008381345309317112
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\0b7554e335ab5965a97c.mp4",
+      "group": "pan",
+      "label": 1,
+      "ai_score": 0.9997697472572327
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\44a37bb9fd80bbebb01b.mp4",
+      "group": "pan",
+      "label": 0,
+      "ai_score": 0.0753496065735817
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\4d9b04d5820d6be8ad97.mp4",
+      "group": "parkour",
+      "label": 1,
+      "ai_score": 0.78459233045578
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\2b199b9ccc675ce0f8df.mp4",
+      "group": "parkour",
+      "label": 0,
+      "ai_score": 0.0006786055746488273
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\d0d83408abb626c78a74.mp4",
+      "group": "physics_combustion_flame_propagation",
+      "label": 1,
+      "ai_score": 0.9543498158454895
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\5d94b557444dbb3fec55.mp4",
+      "group": "physics_combustion_flame_propagation",
+      "label": 0,
+      "ai_score": 0.5861725211143494
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\7b4fac02da5770895036.mp4",
+      "group": "physics_combustion_flame_propagation",
+      "label": 1,
+      "ai_score": 0.651199221611023
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\20159dd670790535d086.mp4",
+      "group": "physics_combustion_flame_propagation",
+      "label": 0,
+      "ai_score": 0.04781317338347435
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\16f65403684c5bb519d5.mp4",
+      "group": "physics_combustion_flame_propagation",
+      "label": 1,
+      "ai_score": 0.8600614666938782
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\a0f3974c7dbb7054e165.mp4",
+      "group": "physics_combustion_flame_propagation",
+      "label": 0,
+      "ai_score": 0.18102280795574188
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\bbb41b4b694a1a2dee63.mp4",
+      "group": "physics_electromagnetic_electric_arc",
+      "label": 1,
+      "ai_score": 0.9860829710960388
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\2a72ccfaf45ffdbfc3a1.mp4",
+      "group": "physics_electromagnetic_electric_arc",
+      "label": 0,
+      "ai_score": 0.20465725660324097
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\9a5bb6480f0cbc35548f.mp4",
+      "group": "physics_electromagnetic_electric_arc",
+      "label": 1,
+      "ai_score": 0.9979254007339478
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\bf9b7cd0eaac1b5fde03.mp4",
+      "group": "physics_electromagnetic_electric_arc",
+      "label": 0,
+      "ai_score": 0.07842808961868286
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\6e33255bb84d692aa96a.mp4",
+      "group": "physics_electromagnetic_electrostatic_effect",
+      "label": 1,
+      "ai_score": 0.995546817779541
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\cd24556dc974af7de4b0.mp4",
+      "group": "physics_electromagnetic_electrostatic_effect",
+      "label": 0,
+      "ai_score": 0.4422603249549866
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\d6854c81bb9887a1f228.mp4",
+      "group": "physics_electromagnetic_lightning_closeup",
+      "label": 1,
+      "ai_score": 0.9933574795722961
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\9696c1cfe61868eb84be.mp4",
+      "group": "physics_electromagnetic_lightning_closeup",
+      "label": 0,
+      "ai_score": 0.568041205406189
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\32a426a92a110aed3117.mp4",
+      "group": "physics_electromagnetic_lightning_closeup",
+      "label": 1,
+      "ai_score": 0.9981570839881897
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\23776f0421ff8862f72c.mp4",
+      "group": "physics_electromagnetic_lightning_closeup",
+      "label": 0,
+      "ai_score": 0.1283397227525711
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\b5081f2f1c29d34bfeee.mp4",
+      "group": "physics_fracture_delamination",
+      "label": 1,
+      "ai_score": 0.7031012177467346
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\331572da57ae9a6bf604.mp4",
+      "group": "physics_fracture_delamination",
+      "label": 0,
+      "ai_score": 0.42012330889701843
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\493f920ab63dc77bf553.mp4",
+      "group": "physics_fracture_delamination",
+      "label": 1,
+      "ai_score": 0.941864013671875
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\3ee59e71e05f0c54770b.mp4",
+      "group": "physics_fracture_delamination",
+      "label": 0,
+      "ai_score": 0.23078565299510956
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\121b73994b0e4e8fff09.mp4",
+      "group": "physics_fracture_food_breakage",
+      "label": 1,
+      "ai_score": 0.9897580146789551
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\b7816b3dc454050c08a5.mp4",
+      "group": "physics_fracture_food_breakage",
+      "label": 0,
+      "ai_score": 0.043901097029447556
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\e045e7e8dae64f8baad2.mp4",
+      "group": "physics_fracture_food_breakage",
+      "label": 1,
+      "ai_score": 0.8814648985862732
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\e93103279ab3cdd45c1c.mp4",
+      "group": "physics_fracture_food_breakage",
+      "label": 0,
+      "ai_score": 0.02152893878519535
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\f5f3fcd57c113724273f.mp4",
+      "group": "physics_fracture_wood_snap",
+      "label": 1,
+      "ai_score": 0.951887309551239
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\a0c7a72cae1931ad473a.mp4",
+      "group": "physics_fracture_wood_snap",
+      "label": 0,
+      "ai_score": 0.005118984263390303
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\f00a3f43b44ad021e8bd.mp4",
+      "group": "physics_fracture_wood_snap",
+      "label": 1,
+      "ai_score": 0.9990555644035339
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\4fb54d149425c8dadd0d.mp4",
+      "group": "physics_fracture_wood_snap",
+      "label": 0,
+      "ai_score": 0.48198723793029785
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\c9bd97b43c760a5d30a1.mp4",
+      "group": "physics_friction_abrasion",
+      "label": 1,
+      "ai_score": 0.8469873666763306
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\167a36ac823605a85caa.mp4",
+      "group": "physics_friction_abrasion",
+      "label": 0,
+      "ai_score": 0.10326774418354034
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\aff43d9f961e588e574e.mp4",
+      "group": "physics_friction_abrasion",
+      "label": 1,
+      "ai_score": 0.9942365288734436
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\50059c4b0fa24096b144.mp4",
+      "group": "physics_friction_abrasion",
+      "label": 0,
+      "ai_score": 0.04670669883489609
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\27647d0773af429367ef.mp4",
+      "group": "physics_friction_static_to_kinetic_slip",
+      "label": 1,
+      "ai_score": 0.9856408834457397
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\370357b10653e1b3b401.mp4",
+      "group": "physics_friction_static_to_kinetic_slip",
+      "label": 0,
+      "ai_score": 0.45784735679626465
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\c2ee7da7b8c7fbff918c.mp4",
+      "group": "physics_granular_powder_pile",
+      "label": 1,
+      "ai_score": 0.9562556147575378
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\b83714c8f04cbeb7aa67.mp4",
+      "group": "physics_granular_powder_pile",
+      "label": 0,
+      "ai_score": 0.03413647413253784
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\5c46d119bb0884a61ab9.mp4",
+      "group": "physics_microscale_dynamics_ferrofluid_microstructure",
+      "label": 1,
+      "ai_score": 0.7035883069038391
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\f47db811ebc7a15ad722.mp4",
+      "group": "physics_microscale_dynamics_ferrofluid_microstructure",
+      "label": 0,
+      "ai_score": 0.004289081785827875
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\7272e38a1c87f5e97d8e.mp4",
+      "group": "physics_microscale_dynamics_ferrofluid_microstructure",
+      "label": 1,
+      "ai_score": 0.9981459379196167
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\1fd82952ebdc33c4cfe6.mp4",
+      "group": "physics_microscale_dynamics_ferrofluid_microstructure",
+      "label": 0,
+      "ai_score": 0.11467460542917252
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\7a5724b056e680e25fe4.mp4",
+      "group": "physics_optical_laser_speckle",
+      "label": 1,
+      "ai_score": 0.9910549521446228
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\14ca0c9917dbfa358e40.mp4",
+      "group": "physics_optical_laser_speckle",
+      "label": 0,
+      "ai_score": 0.009513000957667828
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\c8939c1c7de7dbbc493f.mp4",
+      "group": "physics_pressure_compressed_gas_jet",
+      "label": 1,
+      "ai_score": 0.7500598430633545
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\878ae61a63cda221093d.mp4",
+      "group": "physics_pressure_compressed_gas_jet",
+      "label": 0,
+      "ai_score": 0.011553775519132614
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\97f1c77d15eab3dc4785.mp4",
+      "group": "physics_rigid_body_sliding_on_incline",
+      "label": 1,
+      "ai_score": 0.9998207688331604
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\0838c8c76778c35a5e02.mp4",
+      "group": "physics_rigid_body_sliding_on_incline",
+      "label": 0,
+      "ai_score": 0.7303934097290039
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\46b0700123f9225c5ff0.mp4",
+      "group": "physics_soft_deformable_fabric_drape",
+      "label": 1,
+      "ai_score": 0.9999521970748901
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\3de501ab60f032019681.mp4",
+      "group": "physics_soft_deformable_fabric_drape",
+      "label": 0,
+      "ai_score": 0.046921975910663605
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\fb12654237c3c4c68b48.mp4",
+      "group": "physics_soft_deformable_stretching",
+      "label": 1,
+      "ai_score": 0.9813981652259827
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\c0ed0170cde0343767ff.mp4",
+      "group": "physics_soft_deformable_stretching",
+      "label": 0,
+      "ai_score": 0.4974249303340912
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\fe25ca854a9bb6bf75a2.mp4",
+      "group": "physics_soft_deformable_stretching",
+      "label": 1,
+      "ai_score": 0.7965221405029297
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\0296cec7829332090790.mp4",
+      "group": "physics_soft_deformable_stretching",
+      "label": 0,
+      "ai_score": 0.028642717748880386
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\9f79db82753eac5871bd.mp4",
+      "group": "physics_surface_tension_phenomena_dewetting",
+      "label": 1,
+      "ai_score": 0.9095330834388733
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\db96152180a0e0146474.mp4",
+      "group": "physics_surface_tension_phenomena_dewetting",
+      "label": 0,
+      "ai_score": 0.03637644648551941
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\52da902f5332ce7dc07b.mp4",
+      "group": "physics_thermal_crystallization",
+      "label": 1,
+      "ai_score": 0.8536216020584106
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\43cdd40415349f9ab024.mp4",
+      "group": "physics_thermal_crystallization",
+      "label": 0,
+      "ai_score": 0.017765464261174202
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\3c09e35fb97a3371d5db.mp4",
+      "group": "physics_thermal_crystallization",
+      "label": 1,
+      "ai_score": 0.9836940169334412
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\2da006d0b22a7838f34c.mp4",
+      "group": "physics_thermal_crystallization",
+      "label": 0,
+      "ai_score": 0.12272568792104721
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\9410b85cee3ab1cba051.mp4",
+      "group": "reentry_landing",
+      "label": 1,
+      "ai_score": 0.5289674997329712
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\9a0f55d9ba6908b72280.mp4",
+      "group": "reentry_landing",
+      "label": 0,
+      "ai_score": 0.12453775107860565
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\3484b12350fd23cff64b.mp4",
+      "group": "reproduction_and_birth",
+      "label": 1,
+      "ai_score": 0.9312794804573059
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\15cc53e29470762b2eed.mp4",
+      "group": "reproduction_and_birth",
+      "label": 0,
+      "ai_score": 0.002787840086966753
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\14100943b155a0a175e8.mp4",
+      "group": "reproduction_and_birth",
+      "label": 1,
+      "ai_score": 0.5125402808189392
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\1837ef730d2dcf741f5f.mp4",
+      "group": "reproduction_and_birth",
+      "label": 0,
+      "ai_score": 0.000246464682277292
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\64590d4505170573079c.mp4",
+      "group": "running_fast",
+      "label": 1,
+      "ai_score": 0.48410385847091675
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\87c85fd55ef2b22e0948.mp4",
+      "group": "running_fast",
+      "label": 0,
+      "ai_score": 0.11882675439119339
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\d9a477cfe3cbb9f0f486.mp4",
+      "group": "rv_travel",
+      "label": 1,
+      "ai_score": 0.6962735652923584
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\90122f66ed0803815fac.mp4",
+      "group": "rv_travel",
+      "label": 0,
+      "ai_score": 0.02858646772801876
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\5f92cb2b51a7e46b8ea9.mp4",
+      "group": "rv_travel",
+      "label": 1,
+      "ai_score": 0.8335769772529602
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\0324c1ef63fbe5071d3c.mp4",
+      "group": "rv_travel",
+      "label": 0,
+      "ai_score": 0.0019342583836987615
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\3362d185bf0278601564.mp4",
+      "group": "safari_or_wildlife_tourism",
+      "label": 1,
+      "ai_score": 0.9615993499755859
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\b6147df82e1578a714fe.mp4",
+      "group": "safari_or_wildlife_tourism",
+      "label": 0,
+      "ai_score": 0.2622685730457306
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\9561d2d672c6a633b9ab.mp4",
+      "group": "safari_or_wildlife_tourism",
+      "label": 1,
+      "ai_score": 0.7405900359153748
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\da1a36729101435574ae.mp4",
+      "group": "safari_or_wildlife_tourism",
+      "label": 0,
+      "ai_score": 0.08837035298347473
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\dc80d956795cfc2d2582.mp4",
+      "group": "safari_or_wildlife_tourism",
+      "label": 1,
+      "ai_score": 0.9873875975608826
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\ba6a7539f660bf4bf8a1.mp4",
+      "group": "safari_or_wildlife_tourism",
+      "label": 0,
+      "ai_score": 0.15588369965553284
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\5dddd0ccfad92c0681ff.mp4",
+      "group": "sailing",
+      "label": 1,
+      "ai_score": 0.9056053757667542
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\b852dd7bd831b08e8461.mp4",
+      "group": "sailing",
+      "label": 0,
+      "ai_score": 0.05101016163825989
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\ee5b58bbe15f7a5a7784.mp4",
+      "group": "sailing",
+      "label": 1,
+      "ai_score": 0.5881815552711487
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\93c84709a93965f14080.mp4",
+      "group": "sailing",
+      "label": 0,
+      "ai_score": 0.07412046194076538
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\e4dfd28d7cb43c9ba13b.mp4",
+      "group": "small_plane_aerobatic",
+      "label": 1,
+      "ai_score": 0.7926135659217834
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\8be72449a3d288031871.mp4",
+      "group": "small_plane_aerobatic",
+      "label": 0,
+      "ai_score": 0.28166577219963074
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\38439f6f621c21fcfab1.mp4",
+      "group": "small_plane_aerobatic",
+      "label": 1,
+      "ai_score": 0.7737900614738464
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\9e6baad341f0215559d5.mp4",
+      "group": "small_plane_aerobatic",
+      "label": 0,
+      "ai_score": 0.005196223501116037
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\43bb0d75e80650632567.mp4",
+      "group": "small_plane_aerobatic",
+      "label": 1,
+      "ai_score": 0.9832446575164795
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\d36f2800b519f7dfddff.mp4",
+      "group": "small_plane_aerobatic",
+      "label": 0,
+      "ai_score": 0.4278959035873413
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\32cdce31684f3278f82f.mp4",
+      "group": "smoldering",
+      "label": 1,
+      "ai_score": 0.9062464833259583
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\07fdb9e4e4f72456284f.mp4",
+      "group": "smoldering",
+      "label": 0,
+      "ai_score": 0.02532222494482994
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\95346c6f563ec3da5931.mp4",
+      "group": "snowboarding",
+      "label": 1,
+      "ai_score": 0.4339699447154999
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\01b3ddb50ebebf13b9ac.mp4",
+      "group": "snowboarding",
+      "label": 0,
+      "ai_score": 0.00021294926409609616
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\0bb7a77747e30201d202.mp4",
+      "group": "sonic_boom",
+      "label": 1,
+      "ai_score": 0.9910166263580322
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\f76992ec002b07becc17.mp4",
+      "group": "sonic_boom",
+      "label": 0,
+      "ai_score": 0.017195144668221474
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\faa9a38337594d95fb4e.mp4",
+      "group": "steam_locomotive",
+      "label": 1,
+      "ai_score": 0.9700043201446533
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\e7d4c395f7644e0b4d48.mp4",
+      "group": "steam_locomotive",
+      "label": 0,
+      "ai_score": 0.049043815582990646
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\86ecfe93d69a8600e539.mp4",
+      "group": "steam_locomotive",
+      "label": 1,
+      "ai_score": 0.9936449527740479
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\2cb6b5c6218504b589a4.mp4",
+      "group": "steam_locomotive",
+      "label": 0,
+      "ai_score": 0.02143057994544506
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\e55f56577154e2d4d2ae.mp4",
+      "group": "stick_slip_the_weigh",
+      "label": 1,
+      "ai_score": 0.9650667309761047
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\645229068507ca99c117.mp4",
+      "group": "stick_slip_the_weigh",
+      "label": 0,
+      "ai_score": 0.022068804129958153
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\1902f9a73f5692c7490a.mp4",
+      "group": "storm_formation",
+      "label": 1,
+      "ai_score": 0.8324154019355774
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\a973ae2eca2ad34ae769.mp4",
+      "group": "storm_formation",
+      "label": 0,
+      "ai_score": 0.08918537944555283
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\ea2bd433e1e4986af151.mp4",
+      "group": "tall_ship_sailing",
+      "label": 1,
+      "ai_score": 0.9984626770019531
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\4fb27b09f1fd3a91da7f.mp4",
+      "group": "tall_ship_sailing",
+      "label": 0,
+      "ai_score": 0.3516528904438019
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\47b7bf74f62723fddf1c.mp4",
+      "group": "tall_ship_sailing",
+      "label": 1,
+      "ai_score": 0.9898444414138794
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\259a2ee11cdf076144c1.mp4",
+      "group": "tall_ship_sailing",
+      "label": 0,
+      "ai_score": 0.1294076293706894
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\4dcc4198340874e673fa.mp4",
+      "group": "tracker_reveal",
+      "label": 1,
+      "ai_score": 0.9993687272071838
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\f6ad260cc4c00c9739b4.mp4",
+      "group": "tracker_reveal",
+      "label": 0,
+      "ai_score": 0.9011483788490295
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\ca6b60d4b7f2871c4e8c.mp4",
+      "group": "unicycle",
+      "label": 1,
+      "ai_score": 0.769424557685852
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\ba77d1f513bef1975b56.mp4",
+      "group": "unicycle",
+      "label": 0,
+      "ai_score": 0.16748890280723572
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\cb03234679d6ba59afdb.mp4",
+      "group": "vintage_automobile",
+      "label": 1,
+      "ai_score": 0.8652661442756653
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\283d4e241f591f1b3e79.mp4",
+      "group": "vintage_automobile",
+      "label": 0,
+      "ai_score": 0.018883977085351944
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\a269f6277d8ec2072ecc.mp4",
+      "group": "vintage_automobile",
+      "label": 1,
+      "ai_score": 0.8685929179191589
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\ddd46df1ea74c984ea2d.mp4",
+      "group": "vintage_automobile",
+      "label": 0,
+      "ai_score": 0.2556953728199005
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\8ea18b09fd1fbe892a19.mp4",
+      "group": "water_slide",
+      "label": 1,
+      "ai_score": 0.9991481304168701
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\d531561db962a9af6e04.mp4",
+      "group": "water_slide",
+      "label": 0,
+      "ai_score": 2.0877430415566778e-06
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\862a96987dcae0465b71.mp4",
+      "group": "wheel_over_gummy",
+      "label": 1,
+      "ai_score": 0.7900832891464233
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\440c9f40b1eefc152ec7.mp4",
+      "group": "wheel_over_gummy",
+      "label": 0,
+      "ai_score": 0.35876405239105225
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\cea16a92969bcaad355e.mp4",
+      "group": "wind_on_the_grass",
+      "label": 1,
+      "ai_score": 0.9619288444519043
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\b42e13d86e824e508581.mp4",
+      "group": "wind_on_the_grass",
+      "label": 0,
+      "ai_score": 0.07446189969778061
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\9a1814cd96b7446b39c7.mp4",
+      "group": "wotagei",
+      "label": 1,
+      "ai_score": 0.9148241281509399
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\250e40fb113d79c301d8.mp4",
+      "group": "wotagei",
+      "label": 0,
+      "ai_score": 0.1404123604297638
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\7827f4c04f3779675502.mp4",
+      "group": "yamal_vs_france",
+      "label": 1,
+      "ai_score": 0.8497530221939087
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\1bdafa51cd181d72f7d0.mp4",
+      "group": "yamal_vs_france",
+      "label": 0,
+      "ai_score": 0.006696164608001709
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\2f018884f507978d6677.mp4",
+      "group": "zelda",
+      "label": 1,
+      "ai_score": 0.8876590728759766
+    },
+    {
+      "dataset": "RealOrFake",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\multisource\\8a65c005206b672b828f.mp4",
+      "group": "zelda",
+      "label": 0,
+      "ai_score": 0.48628556728363037
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\0df1e721c65c685f.mp4",
+      "group": "wc174239420",
+      "label": 0,
+      "ai_score": 0.0037026151549071074
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\ec4ead2ed5097289.mp4",
+      "group": "wc81748689",
+      "label": 0,
+      "ai_score": 0.029125917702913284
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\4417dc2292665479.mp4",
+      "group": "wc124538599",
+      "label": 0,
+      "ai_score": 0.30259403586387634
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\7a8031ea49cdda92.mp4",
+      "group": "ia_yt_FQjpkG7oK6s",
+      "label": 0,
+      "ai_score": 0.0039786989800632
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\0219c6d9080f42e0.mp4",
+      "group": "wc103011539",
+      "label": 0,
+      "ai_score": 0.021482761949300766
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\9749c4fc5a81a94e.mp4",
+      "group": "wc108056004",
+      "label": 0,
+      "ai_score": 0.25864097476005554
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\b0a7f178d12fe014.mp4",
+      "group": "wc151423864",
+      "label": 0,
+      "ai_score": 0.16799640655517578
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\3494bb6b76e42000.mp4",
+      "group": "wc55036616",
+      "label": 0,
+      "ai_score": 0.001358642359264195
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\5c59a2b1892bdfea.mp4",
+      "group": "ia_yt_2jLUQZVwiKY",
+      "label": 0,
+      "ai_score": 0.004538565408438444
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\5b9b58c6e3c88c4b.mp4",
+      "group": "wc90554767",
+      "label": 0,
+      "ai_score": 0.1802779585123062
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\d0b78f24be5ea71f.mp4",
+      "group": "wc162532644",
+      "label": 0,
+      "ai_score": 0.001830770168453455
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\0358c4ce7c445874.mp4",
+      "group": "wc162575743",
+      "label": 0,
+      "ai_score": 0.5310661792755127
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\2d95c5b6d8342975.mp4",
+      "group": "wc75972374",
+      "label": 0,
+      "ai_score": 0.0037793810479342937
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\1bc528844ec1685e.mp4",
+      "group": "wc90937310",
+      "label": 0,
+      "ai_score": 0.12123119086027145
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\9cdf508dc6c98663.mp4",
+      "group": "wc174778906",
+      "label": 0,
+      "ai_score": 0.0008445284911431372
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\fc342b20aae658fb.mp4",
+      "group": "ia_yt_eA7t1jCLXqo",
+      "label": 0,
+      "ai_score": 0.0026771496050059795
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\b4d11911f858f56c.mp4",
+      "group": "wc178770843",
+      "label": 0,
+      "ai_score": 0.004418405704200268
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\f888fa642b2a1160.mp4",
+      "group": "wc108006652",
+      "label": 0,
+      "ai_score": 0.4393170177936554
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\ec58ba7732e75018.mp4",
+      "group": "ia_yt_ztlWO0yZy14",
+      "label": 0,
+      "ai_score": 0.009810395538806915
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\bae4e4a79174e989.mp4",
+      "group": "wc38379726",
+      "label": 0,
+      "ai_score": 0.017072374001145363
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\fdfac86d7059694e.mp4",
+      "group": "ia_yt_ZEpo8jBkfuU",
+      "label": 0,
+      "ai_score": 0.0017803623341023922
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\541771a35b96df4c.mp4",
+      "group": "wc184509214",
+      "label": 0,
+      "ai_score": 0.0040283529087901115
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\fce45889c07d0ad7.mp4",
+      "group": "wc28667492",
+      "label": 0,
+      "ai_score": 0.016726145520806313
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\b239225c4580e495.mp4",
+      "group": "wc91743447",
+      "label": 0,
+      "ai_score": 0.2169554978609085
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\05f8c5a9ca287e92.mp4",
+      "group": "wc151423431",
+      "label": 0,
+      "ai_score": 0.10160637646913528
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\6fa78d5e33e9c23c.mp4",
+      "group": "wc173733878",
+      "label": 0,
+      "ai_score": 0.0027803617995232344
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\2bbe29120b8d36b6.mp4",
+      "group": "wc180548548",
+      "label": 0,
+      "ai_score": 0.9679520130157471
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\1de3bfba8b35fe2a.mp4",
+      "group": "civic_speech_0067",
+      "label": 1,
+      "ai_score": 0.9859192371368408
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\cdd658d114d2f4b7.mp4",
+      "group": "civic_interview_0191",
+      "label": 1,
+      "ai_score": 0.9785606861114502
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\ba285bdc9a76e830.mp4",
+      "group": "civic_speech_0227",
+      "label": 1,
+      "ai_score": 0.7430585622787476
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\02a8b6764c20cdd6.mp4",
+      "group": "civic_crisis_0084",
+      "label": 1,
+      "ai_score": 0.022606605663895607
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\235fb451b2d12a2e.mp4",
+      "group": "civic_legislature_0006",
+      "label": 1,
+      "ai_score": 0.6048304438591003
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\8214056174fa978a.mp4",
+      "group": "civic_protest_0218",
+      "label": 1,
+      "ai_score": 0.5773738622665405
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\8517848aaf13ac63.mp4",
+      "group": "wc122946102",
+      "label": 0,
+      "ai_score": 0.11238667368888855
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\4a38be5b6d9cdb26.mp4",
+      "group": "civic_rally_0240",
+      "label": 1,
+      "ai_score": 0.23314626514911652
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\7b3434459193d0c1.mp4",
+      "group": "civic_speech_0000",
+      "label": 1,
+      "ai_score": 0.987779438495636
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\3514731c5fa33fda.mp4",
+      "group": "civic_newsroom_0142",
+      "label": 1,
+      "ai_score": 0.9176397323608398
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\8f277cb437792ee5.mp4",
+      "group": "civic_newsroom_0000",
+      "label": 1,
+      "ai_score": 0.9608635902404785
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\02b7222d8928bb8b.mp4",
+      "group": "civic_protest_0199",
+      "label": 1,
+      "ai_score": 0.9870141744613647
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\c6a96353f426bd96.mp4",
+      "group": "civic_newsroom_0121",
+      "label": 1,
+      "ai_score": 0.9987826943397522
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\5018ecbcdf2d9e22.mp4",
+      "group": "civic_speech_0205",
+      "label": 1,
+      "ai_score": 0.987006664276123
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\b1a30225df5a98c0.mp4",
+      "group": "civic_briefing_0251",
+      "label": 1,
+      "ai_score": 0.9726993441581726
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\d694b2a48a234131.mp4",
+      "group": "civic_speech_0163",
+      "label": 1,
+      "ai_score": 0.7868225574493408
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\13c53f328ae1f0a2.mp4",
+      "group": "civic_briefing_0127",
+      "label": 1,
+      "ai_score": 0.9899240136146545
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\f28a542567381659.mp4",
+      "group": "civic_debate_0196",
+      "label": 1,
+      "ai_score": 0.99934321641922
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\28db3528b5e94296.mp4",
+      "group": "civic_rally_0025",
+      "label": 1,
+      "ai_score": 0.9961642026901245
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\31353b9578f390df.mp4",
+      "group": "civic_newsroom_0020",
+      "label": 1,
+      "ai_score": 0.7598763108253479
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\73e01301d144b047.mp4",
+      "group": "civic_debate_0124",
+      "label": 1,
+      "ai_score": 0.9980847835540771
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\e93b24507542d404.mp4",
+      "group": "civic_speech_0098",
+      "label": 1,
+      "ai_score": 0.9381170272827148
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\4fafb13ba3a1bbc4.mp4",
+      "group": "civic_rally_0159",
+      "label": 1,
+      "ai_score": 0.9152131080627441
+    },
+    {
+      "dataset": "CivicBench",
+      "path": "C:\\Users\\Shikhar\\AppData\\Local\\Temp\\political-lens-civicbench\\b87f3feb5b9f63d2.mp4",
+      "group": "civic_speech_0138",
+      "label": 1,
+      "ai_score": 0.22674992680549622
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\real\\01__kitchen_still.mp4",
+      "group": "kitchen_still.mp4",
+      "label": 0,
+      "ai_score": 0.4071737229824066
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\real\\01__walk_down_hall_angry.mp4",
+      "group": "walk_down_hall_angry.mp4",
+      "label": 0,
+      "ai_score": 0.3805537819862366
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\real\\01__walking_down_indoor_hall_disgust.mp4",
+      "group": "walking_down_indoor_hall_disgust.mp4",
+      "label": 0,
+      "ai_score": 0.7835748791694641
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\real\\01__walking_down_street_outside_angry.mp4",
+      "group": "walking_down_street_outside_angry.mp4",
+      "label": 0,
+      "ai_score": 0.5578799843788147
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\real\\01__walking_outside_cafe_disgusted.mp4",
+      "group": "walking_outside_cafe_disgusted.mp4",
+      "label": 0,
+      "ai_score": 0.9964531660079956
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\real\\02__kitchen_still.mp4",
+      "group": "kitchen_still.mp4",
+      "label": 0,
+      "ai_score": 0.7546533942222595
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\real\\02__walk_down_hall_angry.mp4",
+      "group": "walk_down_hall_angry.mp4",
+      "label": 0,
+      "ai_score": 0.43673816323280334
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\real\\02__walking_down_indoor_hall_disgust.mp4",
+      "group": "walking_down_indoor_hall_disgust.mp4",
+      "label": 0,
+      "ai_score": 0.953397810459137
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\real\\02__walking_down_street_outside_angry.mp4",
+      "group": "walking_down_street_outside_angry.mp4",
+      "label": 0,
+      "ai_score": 0.8456183671951294
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\real\\02__walking_outside_cafe_disgusted.mp4",
+      "group": "walking_outside_cafe_disgusted.mp4",
+      "label": 0,
+      "ai_score": 0.8604840636253357
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\real\\03__kitchen_still.mp4",
+      "group": "kitchen_still.mp4",
+      "label": 0,
+      "ai_score": 0.8155315518379211
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\real\\03__walk_down_hall_angry.mp4",
+      "group": "walk_down_hall_angry.mp4",
+      "label": 0,
+      "ai_score": 0.9787682890892029
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\real\\03__walking_down_indoor_hall_disgust.mp4",
+      "group": "walking_down_indoor_hall_disgust.mp4",
+      "label": 0,
+      "ai_score": 0.8668686151504517
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\real\\03__walking_down_street_outside_angry.mp4",
+      "group": "walking_down_street_outside_angry.mp4",
+      "label": 0,
+      "ai_score": 0.6644836068153381
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\real\\03__walking_outside_cafe_disgusted.mp4",
+      "group": "walking_outside_cafe_disgusted.mp4",
+      "label": 0,
+      "ai_score": 0.763839602470398
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\real\\04__kitchen_still.mp4",
+      "group": "kitchen_still.mp4",
+      "label": 0,
+      "ai_score": 0.9158160090446472
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\real\\04__walk_down_hall_angry.mp4",
+      "group": "walk_down_hall_angry.mp4",
+      "label": 0,
+      "ai_score": 0.006717193406075239
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\real\\04__walking_down_street_outside_angry.mp4",
+      "group": "walking_down_street_outside_angry.mp4",
+      "label": 0,
+      "ai_score": 0.29526588320732117
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\real\\04__walking_outside_cafe_disgusted.mp4",
+      "group": "walking_outside_cafe_disgusted.mp4",
+      "label": 0,
+      "ai_score": 0.23080000281333923
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\real\\05__kitchen_still.mp4",
+      "group": "kitchen_still.mp4",
+      "label": 0,
+      "ai_score": 0.7215887308120728
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\real\\05__walk_down_hall_angry.mp4",
+      "group": "walk_down_hall_angry.mp4",
+      "label": 0,
+      "ai_score": 0.14924755692481995
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\real\\05__walking_down_street_outside_angry.mp4",
+      "group": "walking_down_street_outside_angry.mp4",
+      "label": 0,
+      "ai_score": 0.16544558107852936
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\real\\05__walking_outside_cafe_disgusted.mp4",
+      "group": "walking_outside_cafe_disgusted.mp4",
+      "label": 0,
+      "ai_score": 0.015571480616927147
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\real\\06__kitchen_still.mp4",
+      "group": "kitchen_still.mp4",
+      "label": 0,
+      "ai_score": 0.5142754316329956
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\real\\06__walk_down_hall_angry.mp4",
+      "group": "walk_down_hall_angry.mp4",
+      "label": 0,
+      "ai_score": 0.563950777053833
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\real\\06__walking_down_indoor_hall_disgust.mp4",
+      "group": "walking_down_indoor_hall_disgust.mp4",
+      "label": 0,
+      "ai_score": 0.5471790432929993
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\real\\06__walking_down_street_outside_angry.mp4",
+      "group": "walking_down_street_outside_angry.mp4",
+      "label": 0,
+      "ai_score": 0.8165796995162964
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\real\\06__walking_outside_cafe_disgusted.mp4",
+      "group": "walking_outside_cafe_disgusted.mp4",
+      "label": 0,
+      "ai_score": 0.9524085521697998
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\real\\07__kitchen_still.mp4",
+      "group": "kitchen_still.mp4",
+      "label": 0,
+      "ai_score": 0.15759803354740143
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\real\\07__walk_down_hall_angry.mp4",
+      "group": "walk_down_hall_angry.mp4",
+      "label": 0,
+      "ai_score": 0.1243232935667038
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\real\\07__walking_down_street_outside_angry.mp4",
+      "group": "walking_down_street_outside_angry.mp4",
+      "label": 0,
+      "ai_score": 0.05273968353867531
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\real\\07__walking_outside_cafe_disgusted.mp4",
+      "group": "walking_outside_cafe_disgusted.mp4",
+      "label": 0,
+      "ai_score": 0.16583967208862305
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\fake\\01_11__meeting_serious__9OM3VE0Y.mp4",
+      "group": "meeting_serious",
+      "label": 1,
+      "ai_score": 0.030365219339728355
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\fake\\02_07__meeting_serious__1JCLEEBQ.mp4",
+      "group": "meeting_serious",
+      "label": 1,
+      "ai_score": 0.0948755219578743
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\fake\\02_09__exit_phone_room__HIH8YA82.mp4",
+      "group": "exit_phone_room",
+      "label": 1,
+      "ai_score": 0.680336594581604
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\fake\\02_09__kitchen_pan__HIH8YA82.mp4",
+      "group": "kitchen_pan",
+      "label": 1,
+      "ai_score": 0.3252343535423279
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\fake\\02_13__exit_phone_room__CP5HFV3K.mp4",
+      "group": "exit_phone_room",
+      "label": 1,
+      "ai_score": 0.9282596111297607
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\fake\\02_15__exit_phone_room__I8G2LWD1.mp4",
+      "group": "exit_phone_room",
+      "label": 1,
+      "ai_score": 0.597101092338562
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\fake\\02_15__exit_phone_room__MZWH8ATN.mp4",
+      "group": "exit_phone_room",
+      "label": 1,
+      "ai_score": 0.9698604345321655
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\fake\\02_18__exit_phone_room__OXMEEFUQ.mp4",
+      "group": "exit_phone_room",
+      "label": 1,
+      "ai_score": 0.950904130935669
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\fake\\02_21__kitchen_pan__Z0XHPQAR.mp4",
+      "group": "kitchen_pan",
+      "label": 1,
+      "ai_score": 0.10198909789323807
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\fake\\03_06__meeting_serious__83ABVHC3.mp4",
+      "group": "meeting_serious",
+      "label": 1,
+      "ai_score": 0.037385351955890656
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\fake\\03_11__exit_phone_room__P08VGHTA.mp4",
+      "group": "exit_phone_room",
+      "label": 1,
+      "ai_score": 0.6537928581237793
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\fake\\03_13__kitchen_pan__GBYWJW06.mp4",
+      "group": "kitchen_pan",
+      "label": 1,
+      "ai_score": 0.07928413897752762
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\fake\\03_13__meeting_serious__GBYWJW06.mp4",
+      "group": "meeting_serious",
+      "label": 1,
+      "ai_score": 0.08197962492704391
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\fake\\03_13__meeting_serious__T3MZOI8X.mp4",
+      "group": "meeting_serious",
+      "label": 1,
+      "ai_score": 0.11049990355968475
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\fake\\03_15__kitchen_pan__AIOM1U5V.mp4",
+      "group": "kitchen_pan",
+      "label": 1,
+      "ai_score": 0.030833426862955093
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\fake\\03_15__kitchen_pan__DNUJD8M2.mp4",
+      "group": "kitchen_pan",
+      "label": 1,
+      "ai_score": 0.06418421864509583
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\fake\\03_21__exit_phone_room__YCSEBZO4.mp4",
+      "group": "exit_phone_room",
+      "label": 1,
+      "ai_score": 0.6609567403793335
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\fake\\03_21__kitchen_pan__YCSEBZO4.mp4",
+      "group": "kitchen_pan",
+      "label": 1,
+      "ai_score": 0.03543328866362572
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\fake\\03_21__meeting_serious__V53E3RVB.mp4",
+      "group": "meeting_serious",
+      "label": 1,
+      "ai_score": 0.06385529041290283
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\fake\\03_26__kitchen_pan__WBSXBL82.mp4",
+      "group": "kitchen_pan",
+      "label": 1,
+      "ai_score": 0.47245538234710693
+    },
+    {
+      "dataset": "DeepFakeDetection",
+      "path": "D:\\Projects\\Political_lens\\video_fake_news\\data\\deepfake_eval\\fake\\04_01__exit_phone_room__0XUW13RW.mp4",
+      "group": "exit_phone_room",
+      "label": 1,
+      "ai_score": 0.17190486192703247
+    }
+  ],
+  "manifest_sha256": "c27ac79e21cc96eebeef1ea76e9a5c388caa45ba9028958a832959584d31ddd9",
+  "training_by_dataset": {
+    "CivicBench": {
+      "videos": 213,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "roc_auc": 1.0,
+      "confusion_matrix_real_then_generated": [
+        [
+          101,
+          0
+        ],
+        [
+          0,
+          112
+        ]
+      ]
+    },
+    "ComGenVid": {
+      "videos": 329,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "roc_auc": 1.0,
+      "confusion_matrix_real_then_generated": [
+        [
+          151,
+          0
+        ],
+        [
+          0,
+          178
+        ]
+      ]
+    },
+    "DeepFakeDetection": {
+      "videos": 125,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "roc_auc": 1.0,
+      "confusion_matrix_real_then_generated": [
+        [
+          50,
+          0
+        ],
+        [
+          0,
+          75
+        ]
+      ]
+    },
+    "RealOrFake": {
+      "videos": 1320,
+      "accuracy": 0.9848484848484849,
+      "balanced_accuracy": 0.9848484848484849,
+      "roc_auc": 0.9992401285583103,
+      "confusion_matrix_real_then_generated": [
+        [
+          646,
+          14
+        ],
+        [
+          6,
+          654
+        ]
+      ]
+    }
+  },
+  "evaluation_only_generated": {
+    "total": 20,
+    "detected": 16
+  }
+}

@@ -168,19 +168,26 @@ def train_transformer(train_ds, val_ds, test_ds, output_dir: Path):
     from transformers import (
         AutoModelForSequenceClassification,
         AutoTokenizer,
+        DataCollatorWithPadding,
         get_linear_schedule_with_warmup,
     )
     from sklearn.metrics import accuracy_score, classification_report, f1_score
 
-    pretrained_path = Path("models/pretrained_nli_deberta")
-    MODEL_NAME = str(pretrained_path) if pretrained_path.exists() else "cross-encoder/nli-deberta-v3-small"
+    base_path = Path("models/pretrained_nli_deberta_base")
+    small_path = Path("models/pretrained_nli_deberta")
+    if base_path.exists():
+        MODEL_NAME = str(base_path)
+    elif small_path.exists():
+        MODEL_NAME = str(small_path)
+    else:
+        MODEL_NAME = "cross-encoder/nli-deberta-v3-base"
     EPOCHS = 2
-    BATCH_SIZE = 16
-    GRAD_ACC = 2            # effective batch = 32
-    LR = 2e-5
+    BATCH_SIZE = 8
+    GRAD_ACC = 4            # effective batch = 32
+    LR = 1.5e-5
     MAX_LEN = 256
     WARMUP_RATIO = 0.1
-    MAX_TRAIN_SAMPLES = 18_000
+    MAX_TRAIN_SAMPLES = 45_000
 
     device = get_device()
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -216,6 +223,8 @@ def train_transformer(train_ds, val_ds, test_ds, output_dir: Path):
     train_dataset, val_dataset, test_dataset = prepare_datasets(
         train_ds, val_ds, test_ds, tokenizer=tokenizer, max_length=MAX_LEN
     )
+    for ds_obj in (train_dataset, val_dataset, test_dataset):
+        ds_obj.dynamic_padding = True
 
     # Stratified cap on train set for fast, balanced GPU fine-tuning
     if len(train_dataset) > MAX_TRAIN_SAMPLES:
@@ -236,15 +245,17 @@ def train_transformer(train_ds, val_ds, test_ds, output_dir: Path):
         train_dataset.labels = [train_dataset.labels[i] for i in sel]
         logger.info("Stratified train subset: %d examples (%d per class)", len(train_dataset), per_cls)
 
-    train_loader = DataLoader(train_dataset, batch_size=BATCH_SIZE, shuffle=True, num_workers=0, pin_memory=True)
-    val_loader = DataLoader(val_dataset, batch_size=BATCH_SIZE * 4, shuffle=False, num_workers=0, pin_memory=True)
-    test_loader = DataLoader(test_dataset, batch_size=BATCH_SIZE * 4, shuffle=False, num_workers=0, pin_memory=True)
+    collator = DataCollatorWithPadding(tokenizer=tokenizer, pad_to_multiple_of=8)
+    train_loader = DataLoader(train_dataset, batch_size=BATCH_SIZE, shuffle=True, num_workers=0, pin_memory=True, collate_fn=collator)
+    val_loader = DataLoader(val_dataset, batch_size=BATCH_SIZE * 4, shuffle=False, num_workers=0, pin_memory=True, collate_fn=collator)
+    test_loader = DataLoader(test_dataset, batch_size=BATCH_SIZE * 4, shuffle=False, num_workers=0, pin_memory=True, collate_fn=collator)
 
     total_steps = len(train_loader) * EPOCHS // GRAD_ACC
     warmup_steps = int(total_steps * WARMUP_RATIO)
 
     optimizer = AdamW(model.parameters(), lr=LR, weight_decay=0.01)
     scheduler = get_linear_schedule_with_warmup(optimizer, warmup_steps, total_steps)
+    criterion = torch.nn.CrossEntropyLoss(label_smoothing=0.05)
 
     best_val_f1, best_epoch = 0.0, 0
     history = []
@@ -262,16 +273,19 @@ def train_transformer(train_ds, val_ds, test_ds, output_dir: Path):
             labels = batch["labels"].to(device)
 
             with torch.amp.autocast("cuda", dtype=torch.bfloat16, enabled=use_bf16):
-                outputs = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels)
-                loss = outputs.loss / GRAD_ACC
+                outputs = model(input_ids=input_ids, attention_mask=attention_mask)
+                raw_loss = criterion(outputs.logits, labels)
+                loss = raw_loss / GRAD_ACC
             loss.backward()
-            total_loss += outputs.loss.item()
+            total_loss += raw_loss.item()
 
             if (step + 1) % GRAD_ACC == 0 or (step + 1) == len(train_loader):
                 torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
                 optimizer.step()
                 scheduler.step()
                 optimizer.zero_grad()
+            if (step + 1) % 500 == 0:
+                logger.info("  Epoch %d step %d/%d | avg_loss=%.4f", epoch, step + 1, len(train_loader), total_loss / (step + 1))
 
         avg_loss = total_loss / len(train_loader)
 

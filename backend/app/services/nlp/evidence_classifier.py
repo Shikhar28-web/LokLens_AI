@@ -17,10 +17,22 @@ import re
 
 logger = logging.getLogger(__name__)
 
-# ── Negation context window (tokens to look behind/ahead of a keyword) ────────
-_NEGATION_WORDS = {"not", "never", "no", "neither", "nor", "without", "false",
-                   "deny", "denied", "refute", "refuted", "wrong", "incorrect",
-                   "n't", "cannot", "cant"}
+# ── Common stopwords excluded from keyword-overlap checks ─────────────────────
+_STOPWORDS = {
+    "about", "after", "again", "against", "almost", "also", "although", "always",
+    "among", "another", "around", "because", "before", "being", "between", "both",
+    "could", "during", "each", "either", "every", "first", "from", "further",
+    "have", "having", "here", "herself", "himself", "however", "into", "itself",
+    "just", "more", "most", "much", "must", "neither", "never", "only", "other",
+    "ought", "ourselves", "over", "really", "same", "should", "since", "some",
+    "such", "than", "that", "their", "theirs", "them", "themselves", "then",
+    "there", "these", "they", "this", "those", "through", "under", "until",
+    "very", "were", "what", "when", "where", "which", "while", "whom", "whose",
+    "will", "with", "within", "without", "would", "your", "yours",
+}
+
+# ── Negation context window (grammatical negations only) ──────────────────────
+_NEGATION_WORDS = {"not", "never", "no", "neither", "nor", "without", "n't", "cannot", "cant"}
 
 # ── Certified Indian fact-checker & government authority domains ──────────────
 CERTIFIED_FACTCHECK_DOMAINS = {
@@ -30,24 +42,30 @@ CERTIFIED_FACTCHECK_DOMAINS = {
     "snopes.com", "politifact.com", "fullfact.org"
 }
 
+# Phrases indicating lack of verification (NOT active refutation)
+_INSUFFICIENT_EVIDENCE_PHRASES = [
+    "no evidence", "not confirmed", "unverified claim", "insufficient evidence",
+    "cannot be verified", "not enough information", "lacks evidence",
+]
+
 CONTRADICTION_KEYWORDS = [
-    # --- existing ---
+    # --- explicit refutations ---
     "false", "fake", "deny", "denies", "denied", "debunk", "debunked",
-    "hoax", "fabricated", "doctored", "morphed", "misleading", "fact check",
-    "no such", "untrue", "busted", "misinformation", "disinformation",
-    "refuted", "baseless", "incorrect", "distortion", "claims falsely",
-    "not true", "never said", "clarified that no", "distorted",
+    "hoax", "fabricated", "doctored", "morphed", "misleading",
+    "no such", "untrue", "busted", "refuted", "baseless", "incorrect",
+    "distortion", "claims falsely", "not true", "never said",
+    "clarified that no", "distorted",
     # --- Indian fact-check specific additions ---
     "claim is false", "viral post misleading", "no such order", "pib fact check",
     "government clarification", "news is fake", "morphed image", "old video",
     "out of context", "altered image", "edited photo", "misleading post",
-    "propaganda", "rumour", "rumor", "unverified claim", "no evidence",
-    "not confirmed", "contradicts", "misleads", "wrong claim",
+    "rumour", "rumor", "contradicts", "misleads", "wrong claim",
     "this is false", "this is fake", "fact check reveals",
     "misleading claim", "misleading information", "does not show",
     "video is old", "image is old", "photo is old", "taken out of context",
     "pib clarification", "ministry clarification", "government denies",
-    "official denial", "no order issued", "no notification issued"
+    "official denial", "no order issued", "no notification issued",
+    "no such announcement",
 ]
 
 SUPPORT_KEYWORDS = [
@@ -76,21 +94,19 @@ ATTRIBUTION_KEYWORDS = [
 
 
 # ── Helper: negation detection ────────────────────────────────────────────────
-def _has_negated_keyword(text: str, keywords: list, window: int = 5) -> bool:
+def _has_negated_keyword(text: str, keywords: list, window: int = 2) -> bool:
     """
-    Returns True ONLY if a keyword appears AND is preceded or followed by a
-    negation word within `window` tokens. Used to detect "not confirmed",
-    "never said it was false" etc. to avoid flipping the wrong classification.
+    Returns True ONLY if a keyword appears AND is directly preceded by a
+    negation word within `window` tokens (e.g., "not confirmed", "never passed").
+    Looking only backwards with a tight window avoids false flips across clauses.
     """
     tokens = re.findall(r"[\w']+", text.lower())
     for i, tok in enumerate(tokens):
         for kw in keywords:
             kw_tokens = kw.split()
-            # single-token keyword fast path
             if len(kw_tokens) == 1 and tok == kw:
                 start = max(0, i - window)
-                end = min(len(tokens), i + window + 1)
-                context = set(tokens[start:end])
+                context = set(tokens[start:i])
                 if context & _NEGATION_WORDS:
                     return True
     return False
@@ -229,14 +245,18 @@ def check_source_relevance(claim: str, document_text: str, is_social: bool = Fal
     if missing_orgs and len(missing_orgs) == len(claim_ents.get("orgs", [])) and len(claim_ents.get("orgs", [])) > 1:
         return {"relevant": False, "score": 0.0, "reason": f"Source is missing key organizations: {missing_orgs}"}
 
-    # Keyword overlap — tightened threshold 0.22 (was 0.18)
-    c_words = set(w for w in re.findall(r'[\w\u0900-\u097F]+', c_lower) if len(w) > 3)
+    # Keyword overlap — tightened threshold 0.22 (was 0.18), excluding stopwords
+    c_words = set(
+        w for w in re.findall(r'[\w\u0900-\u097F]+', c_lower)
+        if len(w) > 3 and w not in _STOPWORDS
+    )
     d_words = set(re.findall(r'[\w\u0900-\u097F]+', d_lower))
 
     overlap = len(c_words & d_words)
     ratio = overlap / len(c_words) if c_words else 1.0
 
     if ratio < 0.22 and overlap < 2:
+        logger.debug("Rejected low-relevance source (overlap=%d, ratio=%.2f)", overlap, ratio)
         return {"relevant": False, "score": ratio, "reason": "Source has insufficient keyword overlap with the claim."}
 
     return {"relevant": True, "score": min(ratio + 0.3, 1.0), "reason": "Source matches claim entities and topics."}
@@ -288,13 +308,17 @@ def classify_evidence(claim: str, evidence_text: str, is_social: bool = False) -
         has_contradiction = True
         contra_found.append("negated_support")
 
-    # Keyword overlap count
-    c_words = [w for w in re.findall(r'[\w\u0900-\u097F]+', c_lower) if len(w) > 3]
+    # Keyword overlap count (excluding stopwords so unrelated snippets cannot pass)
+    c_words = [
+        w for w in re.findall(r'[\w\u0900-\u097F]+', c_lower)
+        if len(w) > 3 and w not in _STOPWORDS
+    ]
     d_words = set(re.findall(r'[\w\u0900-\u097F]+', e_lower))
     overlap_count = sum(1 for w in c_words if w in d_words)
 
     # Numeric agreement
     num_agree = _numbers_agree(c_lower, e_lower)
+    min_overlap = 2 if len(c_words) >= 3 else 1
 
     # ── 1. Check for Irrelevant ───────────────────────────────────────────────
     if overlap_count < 1 and not is_social:
@@ -305,8 +329,23 @@ def classify_evidence(claim: str, evidence_text: str, is_social: bool = False) -
             "reason": "The text does not directly address the specifics of the claim."
         }
 
+    # ── 1b. Insufficient-Evidence Phrases (not active refutation) ─────────────
+    if any(phrase in e_lower for phrase in _INSUFFICIENT_EVIDENCE_PHRASES) and not has_contradiction:
+        return {
+            "relationship": "CONTEXT",
+            "is_allegation": is_allegation,
+            "confidence": 0.55,
+            "reason": "The source notes a lack of confirmation or evidence rather than refuting the claim."
+        }
+
     # ── 2. Strong Contradiction ───────────────────────────────────────────────
-    if has_contradiction:
+    _EXPLICIT_REFUTATIONS = {
+        "no such order", "no such announcement", "no order issued", "no notification issued",
+        "claim is false", "this is false", "this is fake", "news is fake",
+        "debunked", "hoax", "fabricated", "pib fact check",
+    }
+    has_explicit_refutation = any(kw in _EXPLICIT_REFUTATIONS for kw in contra_found)
+    if has_contradiction and (overlap_count >= min_overlap or num_agree or has_explicit_refutation):
         found_kw = contra_found[:2]
         return {
             "relationship": "CONTRADICTS",
@@ -331,18 +370,55 @@ def classify_evidence(claim: str, evidence_text: str, is_social: bool = False) -
             "reason": "Social media commentary related to this topic."
         }
 
-    # ── 4. Attributed Claim (someone said it, not verified fact) ─────────────
+    # ── 4. FEVER ML Claim-Evidence Verification (DeBERTa-v3-base) ───────────
+    fever_pred = None
+    try:
+        from ml.inference.fever_inference import predict as predict_fever
+        fever_pred = predict_fever(claim, evidence_text, prefer="transformer")
+        if fever_pred.get("processing_status") == "ok":
+            f_label = fever_pred.get("label")
+            f_conf = float(fever_pred.get("confidence", 0.0))
+            if f_label == "REFUTES" and f_conf >= 0.72 and overlap_count >= min_overlap:
+                return {
+                    "relationship": "CONTRADICTS",
+                    "is_allegation": is_allegation,
+                    "confidence": round(f_conf, 2),
+                    "reason": f"FEVER NLI model verified claim as contradicted by retrieved evidence (confidence: {f_conf:.2f}).",
+                    "fever_nli": fever_pred,
+                }
+            if f_label == "SUPPORTS" and f_conf >= 0.60 and not is_allegation:
+                return {
+                    "relationship": "SUPPORTS",
+                    "is_allegation": False,
+                    "confidence": round(f_conf, 2),
+                    "reason": f"FEVER NLI model verified claim as supported by retrieved evidence (confidence: {f_conf:.2f}).",
+                    "fever_nli": fever_pred,
+                }
+    except Exception as e:
+        logger.debug("FEVER NLI inference in evidence classifier skipped: %s", e)
+
+    # ── 5. Attributed Claim (someone said it, not verified fact) ─────────────
     if is_allegation and not has_support:
-        return {
+        res = {
             "relationship": "ATTRIBUTED_CLAIM",
             "is_allegation": True,
             "confidence": 0.82,
             "reason": "The source reports that an entity made this allegation, but does not independently establish it as fact."
         }
+        if fever_pred and fever_pred.get("processing_status") == "ok":
+            res["fever_nli"] = fever_pred
+        return res
 
-    # ── 5. Strong Support ─────────────────────────────────────────────────────
-    # Triggers on: support keyword, high overlap, numeric agreement, or ₹ symbol match
-    if has_support or overlap_count >= 3 or num_agree or ("₹" in c_lower and "₹" in e_lower):
+    # ── 6. Heuristic Support Fallback (never override FEVER REFUTES) ────────
+    fever_blocks_support = (
+        fever_pred is not None
+        and fever_pred.get("processing_status") == "ok"
+        and fever_pred.get("label") == "REFUTES"
+        and float(fever_pred.get("confidence", 0.0)) >= 0.60
+    )
+    if not fever_blocks_support and overlap_count >= min_overlap and (
+        has_support or (num_agree and overlap_count >= 3)
+    ):
         found_kw = support_found[:2] if support_found else []
         reason_parts = []
         if found_kw:
@@ -351,39 +427,24 @@ def classify_evidence(claim: str, evidence_text: str, is_social: bool = False) -
             reason_parts.append("numeric values agree within ±5%")
         if overlap_count >= 3:
             reason_parts.append(f"{overlap_count} claim keywords matched")
-        return {
+        res = {
             "relationship": "SUPPORTS",
             "is_allegation": False,
             "confidence": 0.88,
             "reason": "The source explicitly reports verified facts that align with the claim" +
                       (f" ({'; '.join(reason_parts)})." if reason_parts else ".")
         }
+        if fever_pred and fever_pred.get("processing_status") == "ok":
+            res["fever_nli"] = fever_pred
+        return res
 
-    # ── 6. General Context ────────────────────────────────────────────────────
+    # ── 7. General Context ────────────────────────────────────────────────────
     res = {
         "relationship": "CONTEXT",
         "is_allegation": is_allegation,
         "confidence": 0.60,
         "reason": "The source provides related background context without directly confirming or refuting the claim."
     }
-
-    # ── 7. FEVER ML Claim-Evidence Verification Signal ───────────────────────
-    try:
-        from ml.inference.fever_inference import predict as predict_fever
-        fever_pred = predict_fever(claim, evidence)
-        if fever_pred.get("processing_status") == "ok":
-            res["fever_nli"] = fever_pred
-            f_label = fever_pred.get("label")
-            f_conf = fever_pred.get("confidence", 0.0)
-            if f_label == "SUPPORTS" and f_conf >= 0.70:
-                res["relationship"] = "SUPPORTS"
-                res["confidence"] = round(f_conf, 2)
-                res["reason"] = f"FEVER ML model verified claim as supported by retrieved evidence (confidence: {f_conf:.2f})."
-            elif f_label == "REFUTES" and f_conf >= 0.70:
-                res["relationship"] = "CONTRADICTS"
-                res["confidence"] = round(f_conf, 2)
-                res["reason"] = f"FEVER ML model verified claim as contradicted by retrieved evidence (confidence: {f_conf:.2f})."
-    except Exception as e:
-        logger.debug("FEVER NLI inference in evidence classifier skipped: %s", e)
-
+    if fever_pred and fever_pred.get("processing_status") == "ok":
+        res["fever_nli"] = fever_pred
     return res

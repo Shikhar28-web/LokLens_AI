@@ -149,10 +149,12 @@ def _predict_transformer(text: str) -> Dict[str, Any]:
         "confidence": float(probs[label_id]),
         "all_scores": {ID2LABEL[i]: float(probs[i]) for i in range(len(probs))},
         "model_type": "transformer",
+        "is_stylistic_signal": True,
         "processing_status": "ok",
         "note": (
             "FAKE/REAL prediction reflects stylistic patterns in the text. "
-            "This is NOT a factual verification of the article's claims."
+            "This is NOT a factual verification of the article's claims. "
+            "Use as one signal among many; do not treat as definitive proof."
         ),
     }
 
@@ -188,8 +190,9 @@ def _predict_baseline(text: str) -> Dict[str, Any]:
         "confidence": conf,
         "all_scores": all_scores,
         "model_type": "baseline",
+        "is_stylistic_signal": True,
         "processing_status": "ok",
-        "note": "Baseline TF-IDF + NER model.",
+        "note": "Baseline TF-IDF + NER model. Reflects stylistic patterns only.",
     }
 
 

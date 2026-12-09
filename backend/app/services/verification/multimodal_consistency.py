@@ -55,6 +55,7 @@ def analyze_multimodal_consistency(
     noise_anomaly: Optional[float],
     ela_score: Optional[float],
     image_path: Optional[str] = None,
+    evidence: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """
     Produces a consistency score (0–1) and a set of flags.
@@ -138,24 +139,29 @@ def analyze_multimodal_consistency(
     else:
         score_components.append(0.8)  # no known duplicate
 
-    # ── 4. AI-Generation Penalty ────────────────────────────────────────────
+    # ── 4. AI-Generation / Manipulation Calibration ─────────────────────────
+    # POSSIBLY_AI_GENERATED is treated as a mild advisory signal, NOT proof of manipulation.
     ai_penalty_map = {
-        "likely_ai_generated": 0.0,
-        "possibly_ai_generated": 0.3,
-        "possibly_manipulated": 0.3,
-        "likely_manipulated": 0.1,
+        "likely_ai_generated": 0.05,
+        "possibly_ai_generated": 0.60,
+        "possibly_manipulated": 0.40,
+        "likely_manipulated": 0.10,
         "possibly_authentic": 0.85,
         "likely_authentic": 1.0,
-        "inconclusive": 0.5,
+        "inconclusive": 0.55,
+        "unknown": 0.55,
     }
     if ai_likelihood_label:
-        ai_score = ai_penalty_map.get(ai_likelihood_label.lower(), 0.5)
+        norm_label = ai_likelihood_label.lower()
+        ai_score = ai_penalty_map.get(norm_label, 0.55)
         score_components.append(ai_score)
         signals["ai_penalty_applied"] = ai_likelihood_label
-        if ai_score < 0.4:
+        if norm_label in ("likely_ai_generated", "likely_manipulated"):
             flags.append(f"AI_GENERATED: Image scored as '{ai_likelihood_label}' — reduces overall consistency.")
+        elif norm_label == "possibly_ai_generated":
+            signals["ai_advisory"] = "Forensic heuristics flagged POSSIBLY_AI_GENERATED (inconclusive; not treated as proof of manipulation)."
     else:
-        score_components.append(0.5)
+        score_components.append(0.55)
 
     # ── 5. NewsCLIPpings ML Semantic Consistency ────────────────────────────
     # Weights for basic components: [OCR overlap (0.30), date (0.15), viral (0.20), ai (0.15)]
@@ -166,7 +172,12 @@ def analyze_multimodal_consistency(
         if caption_text.strip():
             try:
                 from ml.inference.newsclippings_inference import predict as predict_clip
-                clip_res = predict_clip(image_path=image_path, caption=caption_text.strip(), prefer="classical")
+                clip_res = predict_clip(
+                    image_path=image_path,
+                    caption=caption_text.strip(),
+                    prefer="mlp",
+                    evidence=evidence,
+                )
                 if clip_res.get("processing_status") == "ok":
                     signals["newsclippings_ml"] = clip_res
                     if clip_res["label"] == "MATCHED":

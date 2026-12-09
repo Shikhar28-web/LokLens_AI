@@ -40,7 +40,7 @@ def call_llm_json(prompt: str, model: str = None) -> Dict[str, Any]:
             client = OpenAI(
                 base_url='http://localhost:11434/v1',
                 api_key='ollama', # required by client, but ignored by Ollama
-                timeout=15.0
+                timeout=35.0
             )
             model_to_use = model or os.getenv("OLLAMA_MODEL", "llama3.1:latest")
         elif api_key:

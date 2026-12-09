@@ -1,0 +1,86 @@
+{
+  "task1_full_1539d": {
+    "logistic_regression": {
+      "train_acc": 1.0,
+      "cv_5fold_acc": 0.9928571428571429,
+      "cv_5fold_std": 0.006055651770647578,
+      "test_acc": 0.9928571428571429,
+      "test_f1": 0.9929078014184397,
+      "test_roc_auc": 0.9993367346938776
+    },
+    "xgboost": {
+      "train_acc": 1.0,
+      "cv_5fold_acc": 0.9776785714285714,
+      "cv_5fold_std": 0.008470386589736747,
+      "test_acc": 0.9785714285714285,
+      "test_f1": 0.9787234042553191,
+      "test_roc_auc": 0.9980102040816327
+    },
+    "pytorch_mlp_gpu": {
+      "train_acc": 1.0,
+      "test_acc": 0.9928571428571429,
+      "test_f1": 0.9929078014184397,
+      "test_roc_auc": 0.9995408163265307
+    }
+  },
+  "task1_topic_blind_temporal_1027d": {
+    "logistic_regression": {
+      "train_acc": 1.0,
+      "cv_5fold_acc": 0.9660714285714285,
+      "cv_5fold_std": 0.006055651770647539,
+      "test_acc": 0.9535714285714286,
+      "test_f1": 0.9537366548042705,
+      "test_roc_auc": 0.9840816326530613
+    },
+    "xgboost": {
+      "train_acc": 1.0,
+      "cv_5fold_acc": 0.9589285714285714,
+      "cv_5fold_std": 0.009105391988558562,
+      "test_acc": 0.9571428571428572,
+      "test_f1": 0.9568345323741008,
+      "test_roc_auc": 0.9835969387755102
+    },
+    "pytorch_mlp_gpu": {
+      "train_acc": 0.99375,
+      "test_acc": 0.9535714285714286,
+      "test_f1": 0.953405017921147,
+      "test_roc_auc": 0.9895918367346939
+    }
+  },
+  "task1_scalar_motion_3d": {
+    "logistic_regression": {
+      "train_acc": 0.9375,
+      "cv_5fold_acc": 0.9383928571428571,
+      "cv_5fold_std": 0.010335568663205522,
+      "test_acc": 0.9428571428571428,
+      "test_f1": 0.9432624113475178,
+      "test_roc_auc": 0.9728571428571429
+    },
+    "xgboost": {
+      "train_acc": 0.9857142857142858,
+      "cv_5fold_acc": 0.93125,
+      "cv_5fold_std": 0.022693330405605065,
+      "test_acc": 0.9071428571428571,
+      "test_f1": 0.9071428571428571,
+      "test_roc_auc": 0.9666581632653061
+    },
+    "pytorch_mlp_gpu": {
+      "train_acc": 0.9410714285714286,
+      "test_acc": 0.9357142857142857,
+      "test_f1": 0.935251798561151,
+      "test_roc_auc": 0.9732142857142858
+    }
+  },
+  "task2_consistency_train_vs_test": {
+    "xgboost": {
+      "train_acc": 0.9994425863991081,
+      "test_acc": 0.9088888888888889
+    },
+    "pytorch_mlp_gpu": {
+      "train_acc": 0.9336677814938684,
+      "test_acc": 0.8933333333333333,
+      "test_f1": 0.896551724137931,
+      "test_roc_auc": 0.9551604938271604
+    }
+  }
+}

@@ -20,14 +20,22 @@ export default function Upload() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const isVideoFile = (f: File) =>
+    f.type.startsWith("video/") || /\.(mp4|mov|avi|mkv|webm)$/i.test(f.name);
+
   // ── File handling ──────────────────────────────────────────────────────────
   const handleFile = (f: File) => {
-    if (!f.type.startsWith("image/")) {
-      setError("Only image files are accepted (JPEG, PNG, WebP, GIF).");
+    const isVideo = isVideoFile(f);
+    if (!f.type.startsWith("image/") && !isVideo) {
+      setError("Only image (JPEG, PNG, WebP, GIF) or video (MP4, MOV, AVI, WebM) files are accepted.");
       return;
     }
-    if (f.size > 10 * 1024 * 1024) {
+    if (!isVideo && f.size > 10 * 1024 * 1024) {
       setError("Image must be under 10 MB.");
+      return;
+    }
+    if (isVideo && f.size > 100 * 1024 * 1024) {
+      setError("Video must be under 100 MB.");
       return;
     }
     setError(null);
@@ -90,7 +98,7 @@ export default function Upload() {
       <div className="flex gap-2 p-1 rounded-xl bg-surface-800 w-fit">
         {([
           { id: "text", label: "Text only", Icon: FileText },
-          { id: "image", label: "Image only", Icon: Image },
+          { id: "image", label: "Image / Video", Icon: Image },
           { id: "multimodal", label: "Both", Icon: UploadIcon },
         ] as { id: Mode; label: string; Icon: React.ElementType }[]).map(({ id, label, Icon }) => (
           <button key={id}
@@ -126,14 +134,18 @@ export default function Upload() {
           </div>
         )}
 
-        {/* Image upload */}
+        {/* Image / Video upload */}
         {(mode === "image" || mode === "multimodal") && (
           <div className="space-y-2 animate-slide-up">
-            <label className="section-label block">Image</label>
+            <label className="section-label block">Image or Video</label>
 
             {preview ? (
               <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-surface-800">
-                <img src={preview} alt="Preview" className="w-full max-h-72 object-contain" />
+                {file && isVideoFile(file) ? (
+                  <video src={preview} controls className="w-full max-h-72 object-contain bg-black" />
+                ) : (
+                  <img src={preview} alt="Preview" className="w-full max-h-72 object-contain" />
+                )}
                 <button onClick={removeImage}
                   className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 flex items-center
                              justify-center text-white hover:bg-red-600 transition-colors">
@@ -159,9 +171,9 @@ export default function Upload() {
                   <p className="text-sm font-medium text-slate-300">
                     Drag & drop or <span className="text-brand-400">browse</span>
                   </p>
-                  <p className="text-xs text-slate-600 mt-1">JPEG, PNG, WebP, GIF · Max 10 MB</p>
+                  <p className="text-xs text-slate-600 mt-1">Images (JPEG, PNG, WebP · 10 MB) or Videos (MP4, MOV, AVI, WebM · 100 MB)</p>
                 </div>
-                <input ref={fileRef} type="file" accept="image/*" className="hidden"
+                <input ref={fileRef} type="file" accept="image/*,video/mp4,video/quicktime,video/x-msvideo,video/webm,.mp4,.mov,.avi,.mkv,.webm" className="hidden"
                   onChange={e => { const f = e.target.files?.[0]; if (f) handleFile(f); }} />
               </div>
             )}

@@ -24,8 +24,8 @@ class DDGSearchProvider(BaseSearchProvider):
         results = []
         try:
             with DDGS() as ddgs:
-                # Use worldwide region 'wt-wt' to get both international and national results
-                raw_results = ddgs.text(query, region='wt-wt', safesearch='off', max_results=num_results)
+                # Omit 'wt-wt' because newer ddgs maps 'wt' to non-existent wt.wikipedia.org
+                raw_results = ddgs.text(query, safesearch='off', max_results=num_results)
                 if raw_results:
                     for res in raw_results:
                         results.append({
@@ -34,7 +34,10 @@ class DDGSearchProvider(BaseSearchProvider):
                             "snippet": res.get("body", "")
                         })
         except Exception as ex:
-            logger.warning("DDGS text search error for '%s': %s. Retrying with default region...", query, ex)
+            if "no results found" in str(ex).lower():
+                logger.info("DDGS returned no results for '%s'", query)
+                return []
+            logger.warning("DDGS text search error for '%s': %s. Retrying once...", query, ex)
             try:
                 with DDGS() as ddgs:
                     raw_results = ddgs.text(query, max_results=num_results)

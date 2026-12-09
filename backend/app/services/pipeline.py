@@ -49,9 +49,94 @@ async def run_pipeline(submission_id: str, db: AsyncSession):
         consistency_score = None
         consistency_flags = []
         social_media_evidence = []
-        
+        video_analysis = None
+
+        from app.services.video_forensics.video_analyzer import analyze_video, is_video_file
+        is_video_submission = is_video_file(submission.image_path)
+
+        # Phase 11V: Video Authenticity & Consistency Branch
+        if submission.image_path and is_video_submission:
+            video_res = await asyncio.to_thread(analyze_video, submission.image_path, submission.raw_text, True)
+            ocr_data = video_res.pop("ocr_data", {}) or {}
+            video_analysis = video_res
+            final_img_verdict = video_res["video_authenticity_verdict"]
+            ai_likelihood_score = video_res["ai_generated_probability"]
+            consistency_score = video_res.get("consistency_score")
+
+            if video_res.get("video_text_consistency") == "MISMATCHED":
+                consistency_flags.append("Video visual content is inconsistent with the provided caption.")
+
+            raw_ocr_str = ocr_data.get("raw_text", "")
+            proc_ocr_str = ocr_data.get("processed_text") or ocr_data.get("normalized_text") or ""
+            if not (submission.raw_text and submission.raw_text.strip()) and not proc_ocr_str:
+                video_summary = (
+                    f"Video authenticity analysis completed across {video_res['frames_analyzed']} sampled keyframes. "
+                    f"AI-generation probability: {ai_likelihood_score * 100:.1f}%. "
+                    f"Final video authenticity verdict: {final_img_verdict.replace('_', ' ')}."
+                )
+                full_report = {
+                    "ocr": {
+                        "raw_text": raw_ocr_str,
+                        "processed_text": proc_ocr_str,
+                        "overall_confidence": 0.0,
+                        "confidence_percent": 0.0,
+                        "engine_used": ocr_data.get("engine_used", "Tesseract"),
+                        "image_type": "video",
+                        "word_count": 0,
+                        "character_count": 0,
+                    },
+                    "submission_id": submission.id,
+                    "overall_status": final_img_verdict,
+                    "claim_verdict": "NO_TEXT_FOUND",
+                    "claim_confidence": 0.0,
+                    "image_verdict": final_img_verdict,
+                    "image_confidence": ai_likelihood_score,
+                    "summary": video_summary,
+                    "claims": [],
+                    "supporting_evidence": [],
+                    "contradicting_evidence": [],
+                    "social_media_evidence": [],
+                    "sources": [],
+                    "search_coverage": {"web_sources_checked": 0, "social_sources_checked": 0, "total_evidence_pieces": 0},
+                    "video_analysis": video_analysis,
+                    "forensics": {
+                        "ai_likelihood_score": ai_likelihood_score,
+                        "ai_likelihood_label": final_img_verdict,
+                        "ela_score": None,
+                        "noise_anomaly": None,
+                        "frequency_anomaly": None,
+                        "copy_move_score": None,
+                        "phash_match": {"match_verdict": "NOT_APPLICABLE", "prior_sightings_count": 0, "risk_signal": False},
+                    },
+                    "final": {
+                        "claim_verdict": "NO_TEXT_FOUND",
+                        "image_verdict": final_img_verdict,
+                        "overall_status": final_img_verdict,
+                        "confidence": ai_likelihood_score,
+                        "reason": video_summary,
+                    },
+                }
+                verdict = Verdict(
+                    submission_id=submission.id,
+                    claim_verdict="NO_TEXT_FOUND",
+                    image_verdict=final_img_verdict,
+                    image_confidence=ai_likelihood_score,
+                    multimodal_consistency_score=consistency_score,
+                    overall_status=final_img_verdict,
+                    explanation_json={
+                        "summary": video_summary,
+                        "flags": consistency_flags,
+                        "extraction_status": "NO_TEXT",
+                        "full_report": full_report,
+                    },
+                )
+                db.add(verdict)
+                submission.status = "complete"
+                await db.commit()
+                return
+
         # Phase 11: Image Preprocessing & Forensics
-        if submission.image_path:
+        if submission.image_path and not is_video_submission:
             from app.services.image_forensics.metadata_extractor import extract_image_metadata
             from app.models.image import Image
             from app.models.image_forensics import ImageForensics
@@ -288,7 +373,9 @@ async def run_pipeline(submission_id: str, db: AsyncSession):
             text_to_process = ""
             
         ocr_text = ""
-        if submission.image_path:
+        if submission.image_path and is_video_submission:
+            ocr_text = ocr_data.get("normalized_text", "")
+        elif submission.image_path:
             stmt = select(Image).where(Image.submission_id == submission.id)
             result = await db.execute(stmt)
             db_image = result.scalars().first()
@@ -470,6 +557,11 @@ async def run_pipeline(submission_id: str, db: AsyncSession):
                             db.add(db_res)
                             claim_results.append(res)
             
+            # Prioritize authoritative sources before fetching full documents
+            claim_results.sort(
+                key=lambda r: score_source_quality(r.get("url", "")).get("authority_score", 0.5),
+                reverse=True,
+            )
             claim._temp_results = claim_results
             await db.flush()
             
@@ -493,7 +585,9 @@ async def run_pipeline(submission_id: str, db: AsyncSession):
                 if len(doc_text) < min_len:
                     continue
                     
-                relevance = check_source_relevance(claim.claim_text, doc_text, is_social=is_social_doc)
+                relevance = check_source_relevance(
+                    claim.claim_text, doc_text, source_url=url, is_social=is_social_doc
+                )
                 
                 # Create or fetch Source
                 stmt = select(Source).where(Source.url == url)
@@ -561,10 +655,11 @@ async def run_pipeline(submission_id: str, db: AsyncSession):
                     rel = classification["relationship"]
                     conf = classification["confidence"]
                     reason = classification["reason"]
-                    
-                    if rel == "SUPPORTS":
+                    auth_w = float(db_source.authority_score or 0.45)
+
+                    if rel == "SUPPORTS" and conf >= 0.65:
                         has_supports = True
-                    elif rel == "CONTRADICTS":
+                    elif rel == "CONTRADICTS" and conf >= 0.70:
                         has_contradicts = True
                         
                     db_ev = Evidence(
@@ -598,21 +693,29 @@ async def run_pipeline(submission_id: str, db: AsyncSession):
                     claim_evidence_list.append({
                         "source": db_source,
                         "relevance_score": 0.85,
-                        "supports_claim": True if rel == "SUPPORTS" else False,
-                        "contradicts_claim": True if rel == "CONTRADICTS" else False,
+                        "authority_score": auth_w,
+                        "confidence": conf,
+                        "supports_claim": True if (rel == "SUPPORTS" and conf >= 0.65) else False,
+                        "contradicts_claim": True if (rel == "CONTRADICTS" and conf >= 0.70) else False,
                         "evidence": doc_text[:350]
                     })
                 else:
-                    evidence_list = rank_and_extract_evidence(claim.claim_text, doc_text, top_n=2)
+                    auth_w = float(db_source.authority_score or 0.5)
+                    evidence_list = rank_and_extract_evidence(
+                        claim.claim_text, doc_text, top_n=2, authority_score=auth_w
+                    )
                     for ev in evidence_list:
                         classification = classify_evidence(claim.claim_text, ev["sentence"], is_social=False)
                         rel = classification["relationship"]
                         conf = classification["confidence"]
                         reason = classification.get("reason", "")
-                        
-                        if rel == "SUPPORTS":
+                        ev_rel = float(ev["combined_score"])
+                        is_decisive_support = (rel == "SUPPORTS" and conf >= 0.60 and ev_rel >= 0.20)
+                        is_decisive_contra = (rel == "CONTRADICTS" and conf >= 0.60 and ev_rel >= 0.20)
+
+                        if is_decisive_support:
                             has_supports = True
-                        elif rel == "CONTRADICTS":
+                        elif is_decisive_contra:
                             has_contradicts = True
                             
                         db_ev = Evidence(
@@ -634,15 +737,17 @@ async def run_pipeline(submission_id: str, db: AsyncSession):
                         claim_evidence_list.append({
                             "source": db_source,
                             "relevance_score": ev["combined_score"],
-                            "supports_claim": True if rel == "SUPPORTS" else False,
-                            "contradicts_claim": True if rel == "CONTRADICTS" else False,
+                            "authority_score": auth_w,
+                            "confidence": conf,
+                            "supports_claim": is_decisive_support,
+                            "contradicts_claim": is_decisive_contra,
                             "evidence": ev["sentence"]
                         })
                         
             claim._temp_evidence = claim_evidence_list
 
         # Multimodal consistency for submissions with images
-        if submission.image_path and claims:
+        if submission.image_path and not is_video_submission and claims:
             img_stmt = select(ImageModel).where(
                 ImageModel.submission_id == submission.id
             ).options(selectinload(ImageModel.forensics))
@@ -707,6 +812,37 @@ async def run_pipeline(submission_id: str, db: AsyncSession):
         all_searches = result_search.scalars().all()
         has_search_results = len(all_searches) > 0
         
+        # Weighted evidence aggregation: prevent one weak/low-authority prediction
+        # from overriding authoritative corroboration into LIKELY_MISLEADING.
+        all_valid_ev = [
+            ev
+            for c in claims
+            if getattr(c, "_validation_status", "VALID") == "VALID"
+            for ev in getattr(c, "_temp_evidence", [])
+        ]
+        support_weight = sum(
+            float(ev.get("confidence", 0.7)) * float(ev.get("authority_score", getattr(ev.get("source"), "authority_score", 0.5) or 0.5))
+            for ev in all_valid_ev
+            if ev.get("supports_claim")
+        )
+        contradict_weight = sum(
+            float(ev.get("confidence", 0.7)) * float(ev.get("authority_score", getattr(ev.get("source"), "authority_score", 0.5) or 0.5))
+            for ev in all_valid_ev
+            if ev.get("contradicts_claim")
+        )
+        strong_auth_contra = any(
+            ev.get("contradicts_claim")
+            and float(ev.get("authority_score", getattr(ev.get("source"), "authority_score", 0.5) or 0.5)) >= 0.80
+            and float(ev.get("confidence", 0.0)) >= 0.75
+            for ev in all_valid_ev
+        )
+        strong_auth_support = any(
+            ev.get("supports_claim")
+            and float(ev.get("authority_score", getattr(ev.get("source"), "authority_score", 0.5) or 0.5)) >= 0.80
+            and float(ev.get("confidence", 0.0)) >= 0.75
+            for ev in all_valid_ev
+        )
+
         extraction_status = "SUCCESS"
         if not claims:
             if ocr_data.get("status") in ["FAILED", "NO_TEXT_DETECTED"] or not text_to_process.strip():
@@ -717,7 +853,7 @@ async def run_pipeline(submission_id: str, db: AsyncSession):
                 unverified.append("Unable to extract an atomic factual claim.")
             extraction_status = "FAILED"
         elif not has_search_results:
-            overall = "UNVERIFIED"
+            overall = "INSUFFICIENT_EVIDENCE"
             unverified.append("Web searches across news and social media returned no matching reports.")
         elif has_supports and not has_contradicts:
             overall = "SUPPORTED"
@@ -726,14 +862,32 @@ async def run_pipeline(submission_id: str, db: AsyncSession):
             overall = "CONTRADICTED"
             disputed.append("Authoritative fact-checks or official statements explicitly refute this claim.")
         elif has_contradicts and has_supports:
-            overall = "LIKELY_MISLEADING"
-            disputed.append("Contradictory reports exist; context has been distorted, exaggerated, or selectively framed.")
+            if (support_weight >= 2.0 * contradict_weight and not strong_auth_contra) or (
+                support_weight >= 4.0 * contradict_weight
+            ):
+                logger.info(
+                    "Verdict aggregation: authoritative support (%.2f) outweighed weak contradiction (%.2f); classifying as SUPPORTED.",
+                    support_weight, contradict_weight,
+                )
+                overall = "SUPPORTED"
+                established.append("Authoritative corroboration outweighs weak or low-confidence contradictory signals.")
+            elif (contradict_weight >= 2.0 * support_weight and not strong_auth_support) or (
+                contradict_weight >= 4.0 * support_weight
+            ):
+                logger.info(
+                    "Verdict aggregation: authoritative contradiction (%.2f) outweighed weak support (%.2f); classifying as CONTRADICTED.",
+                    contradict_weight, support_weight,
+                )
+                overall = "CONTRADICTED"
+                disputed.append("Authoritative refutations outweigh weak supporting signals.")
+            else:
+                overall = "LIKELY_MISLEADING"
+                disputed.append("Contradictory reports exist; context has been distorted, exaggerated, or selectively framed.")
         else:
+            overall = "INSUFFICIENT_EVIDENCE"
             if has_evidence:
-                overall = "INSUFFICIENT_EVIDENCE"
                 unverified.append("Relevant references were located, but conclusive independent verification is incomplete.")
             else:
-                overall = "UNVERIFIED"
                 unverified.append("No authoritative evidence found to verify or debunk the claim.")
 
         # Supporting & Contradicting domain gathering
@@ -914,14 +1068,27 @@ Output JSON format strictly:
                     
                 has_s = any(s["supports_claim"] for s in sources_report)
                 has_c = any(s["contradicts_claim"] for s in sources_report)
+                c_supp_w = sum(
+                    float(s.get("quality_score", 0.5))
+                    for s in sources_report if s["supports_claim"]
+                )
+                c_cont_w = sum(
+                    float(s.get("quality_score", 0.5))
+                    for s in sources_report if s["contradicts_claim"]
+                )
                 if has_c and not has_s:
                     c_verdict = "CONTRADICTED"
                 elif has_s and not has_c:
                     c_verdict = "SUPPORTED"
                 elif has_c and has_s:
-                    c_verdict = "LIKELY_MISLEADING"
+                    if c_supp_w >= 2.0 * c_cont_w:
+                        c_verdict = "SUPPORTED"
+                    elif c_cont_w >= 2.0 * c_supp_w:
+                        c_verdict = "CONTRADICTED"
+                    else:
+                        c_verdict = "LIKELY_MISLEADING"
                 else:
-                    c_verdict = "UNVERIFIED"
+                    c_verdict = "INSUFFICIENT_EVIDENCE"
 
                 raw_ent = c.entities_json
                 if isinstance(raw_ent, str):
@@ -990,8 +1157,42 @@ Output JSON format strictly:
                 }
 
         raw_ocr_str = ocr_data.get("raw_text", "")
-        proc_ocr_str = ocr_data.get("normalized_text", "") or cleaned_text
+        proc_ocr_str = ocr_data.get("processed_text") or ocr_data.get("normalized_text") or ""
+        if proc_ocr_str and not raw_ocr_str:
+            raw_ocr_str = proc_ocr_str
         ocr_conf_val = round(ocr_data.get("overall_confidence", 0.0), 3)
+
+        # Collect selected web search evidences used to determine the final verdict
+        selected_web_evidences = []
+        for c in claims:
+            if getattr(c, "_validation_status", "VALID") != "VALID":
+                continue
+            title_by_url = {
+                r.get("url", ""): r.get("title", "")
+                for r in getattr(c, "_temp_results", [])
+                if isinstance(r, dict) and r.get("url")
+            }
+            for ev_dict in getattr(c, "_temp_evidence", []):
+                ev_text = str(ev_dict.get("evidence", ""))
+                if ev_dict.get("relevance_score", 0.0) <= 0.0 or ev_text.startswith("REJECTED:"):
+                    continue
+                src = ev_dict["source"]
+                stance = (
+                    "SUPPORTS" if ev_dict.get("supports_claim")
+                    else ("CONTRADICTS" if ev_dict.get("contradicts_claim") else "CONTEXT")
+                )
+                selected_web_evidences.append({
+                    "claim": c.claim_text,
+                    "search_result_title": title_by_url.get(src.url, src.domain),
+                    "url": src.url,
+                    "domain": src.domain,
+                    "source_type": src.source_type,
+                    "authority_score": round(float(src.authority_score or 0.5), 3),
+                    "relevance_score": ev_dict["relevance_score"],
+                    "stance": stance,
+                    "confidence": round(float(ev_dict.get("confidence", 0.0)), 3),
+                    "evidence_snippet": ev_text,
+                })
 
         full_report = {
             # 1. OCR Extraction First (Raw Text, Processed Text, Confidence, and all values)
@@ -1001,7 +1202,6 @@ Output JSON format strictly:
                 "overall_confidence": ocr_conf_val,
                 "confidence_percent": round(ocr_conf_val * 100, 1),
                 "engine_used": ocr_data.get("engine_used", "Tesseract"),
-                "image_type": ocr_data.get("image_type", "general"),
                 "word_count": len(proc_ocr_str.split()) if proc_ocr_str else 0,
                 "character_count": len(proc_ocr_str) if proc_ocr_str else 0,
             },
@@ -1023,20 +1223,20 @@ Output JSON format strictly:
                 "social_sources_checked": len(social_media_evidence),
                 "total_evidence_pieces": len(all_supporting_ev) + len(all_contradicting_ev)
             },
-            "image_type_detected": ocr_data.get("image_type", "general"),
             "ocr_engine_used": ocr_data.get("engine_used", "Tesseract"),
             "ocr_confidence": ocr_conf_val,
             "independent_source_count": len(unique_sources_list),
             "limitations": [
                 "Analysis reflects public web search, fact-check, and social media records indexed at verification time."
             ],
+            "video_analysis": video_analysis,
             "forensics": {
                 "ai_likelihood_score": ai_likelihood_score,
                 "ai_likelihood_label": final_img_verdict or "UNKNOWN",
-                "ela_score": round(ela_score, 3) if (submission.image_path and ela_score is not None) else None,
-                "noise_anomaly": round(noise_score, 3) if (submission.image_path and noise_score is not None) else None,
-                "frequency_anomaly": round(freq_score, 3) if (submission.image_path and freq_score is not None) else None,
-                "copy_move_score": round(copy_move_score, 3) if (submission.image_path and copy_move_score is not None) else None,
+                "ela_score": round(ela_score, 3) if (submission.image_path and not is_video_submission and ela_score is not None) else None,
+                "noise_anomaly": round(noise_score, 3) if (submission.image_path and not is_video_submission and noise_score is not None) else None,
+                "frequency_anomaly": round(freq_score, 3) if (submission.image_path and not is_video_submission and freq_score is not None) else None,
+                "copy_move_score": round(copy_move_score, 3) if (submission.image_path and not is_video_submission and copy_move_score is not None) else None,
                 "phash_match": clean_phash
             },
             "final": {
@@ -1045,8 +1245,10 @@ Output JSON format strictly:
                 "overall_status": overall,
                 "confidence": computed_verdict_confidence,
                 "reason": final_summary_text,
-                "structured_reasoning": rich_summary_data
-            }
+                "structured_reasoning": rich_summary_data,
+                "selected_web_evidences": selected_web_evidences,
+            },
+            "selected_web_evidences": selected_web_evidences,
         }
             
         verdict = Verdict(

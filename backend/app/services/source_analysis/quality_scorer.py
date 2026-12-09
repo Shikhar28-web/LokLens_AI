@@ -35,10 +35,14 @@ def score_source_quality(url: str) -> dict:
         "indianexpress.com", "timesofindia.indiatimes.com", "economictimes.indiatimes.com",
         "ndtv.com", "indiatoday.in", "hindustantimes.com", "theprint.in",
         "scroll.in", "thewire.in", "livemint.com", "aninews.in", "ptinews.com",
-        "aljazeera.com", "nytimes.com", "washingtonpost.com", "theguardian.com"
+        "aljazeera.com", "nytimes.com", "washingtonpost.com", "theguardian.com",
+        "wionews.com", "unwomen.org",
     ]
     if any(n in domain for n in known_news):
         return {"authority_score": 0.85, "source_type": "news", "platform": "news"}
+
+    if "wikipedia.org" in domain:
+        return {"authority_score": 0.80, "source_type": "research", "platform": "wikipedia"}
         
     # Social media platforms
     social_map = {

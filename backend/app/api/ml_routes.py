@@ -96,6 +96,35 @@ def image_text_consistency(req: ImageTextConsistencyRequest):
         raise HTTPException(status_code=500, detail=str(e))
 
 
+@router.post("/video-verify", summary="Video Authenticity & Consistency Verification")
+async def verify_video(
+    video: UploadFile = File(...),
+    caption: Optional[str] = Form(None),
+):
+    """
+    Verify whether an uploaded video is AI-generated or authentic (v3 multisource model),
+    and optionally check video-text consistency against a caption.
+    """
+    import tempfile
+    from pathlib import Path
+    from app.services.video_forensics.video_analyzer import VIDEO_EXTENSIONS, analyze_video
+
+    ext = Path(video.filename or "upload.mp4").suffix.lower() or ".mp4"
+    if ext not in VIDEO_EXTENSIONS:
+        raise HTTPException(status_code=422, detail=f"Unsupported video format '{ext}'.")
+
+    data = await video.read()
+    with tempfile.NamedTemporaryFile(suffix=ext, delete=False) as tf:
+        tmp_path = Path(tf.name)
+    try:
+        tmp_path.write_bytes(data)
+        return analyze_video(str(tmp_path), caption=caption, run_keyframe_ocr=True)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+    finally:
+        tmp_path.unlink(missing_ok=True)
+
+
 @router.post("/unified-route", summary="Unified Multimodal ML Router")
 def unified_route(req: UnifiedRouteRequest):
     """

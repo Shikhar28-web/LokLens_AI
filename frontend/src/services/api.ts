@@ -107,6 +107,19 @@ export interface OCRReport {
   blocks?: Array<Record<string, unknown>>;
 }
 
+export interface VideoAnalysisReport {
+  video_path?: string;
+  frames_analyzed?: number;
+  feature_version?: number;
+  video_authenticity_verdict?: string;
+  video_authenticity_prediction?: string;
+  ai_generated_probability?: number;
+  real_video_probability?: number;
+  video_text_consistency?: string;
+  consistency_score?: number;
+  clip_cosine_similarity?: number;
+}
+
 export interface FullReport {
   submission_id: string;
   overall_status?: string;
@@ -125,6 +138,7 @@ export interface FullReport {
   ocr_engine_used?: string;
   ocr_confidence?: number;
   ocr?: OCRReport;
+  video_analysis?: VideoAnalysisReport;
   independent_source_count?: number;
   duplicate_source_group_count?: number;
   timeline: Array<{ id: string; event_date?: string; event_description: string }>;
@@ -145,11 +159,16 @@ export interface GraphData {
 
 export async function createSubmission(
   text?: string,
-  imageFile?: File
+  mediaFile?: File
 ): Promise<Submission> {
   const form = new FormData();
   if (text) form.append("text", text);
-  if (imageFile) form.append("image", imageFile);
+  if (mediaFile) {
+    const isVideo =
+      mediaFile.type.startsWith("video/") ||
+      /\.(mp4|mov|avi|mkv|webm)$/i.test(mediaFile.name);
+    form.append(isVideo ? "video" : "image", mediaFile);
+  }
   const { data } = await api.post<Submission>("/submissions", form);
   return data;
 }

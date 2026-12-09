@@ -11,6 +11,8 @@ def perform_ela(image_path: str, quality: int = 90) -> float:
     Returns a score between 0.0 and 1.0 representing the anomaly level.
     High score (>0.6) suggests manipulation.
     """
+    if not image_path or not os.path.exists(image_path):
+        return 0.0
     try:
         original = Image.open(image_path).convert('RGB')
 
@@ -52,5 +54,5 @@ def perform_ela(image_path: str, quality: int = 90) -> float:
 
     except Exception as e:
         import logging
-        logging.getLogger(__name__).error(f"ELA failed: {e}")
+        logging.getLogger(__name__).error("ELA failed: %s", e)
         return 0.0

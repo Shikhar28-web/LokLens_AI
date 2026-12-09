@@ -264,7 +264,10 @@ export default function Results() {
               <VerdictBadge verdict={report.claim_verdict} label="Claim Verdict" />
             )}
             {report.image_verdict && (
-              <VerdictBadge verdict={report.image_verdict} label="Image Forensics" />
+              <VerdictBadge
+                verdict={report.image_verdict}
+                label={report.video_analysis ? "Video Forensics" : "Image Forensics"}
+              />
             )}
           </div>
           {report.image_type_detected && (
@@ -289,11 +292,44 @@ export default function Results() {
             {report.image_confidence != null && (
               <div className="space-y-2 bg-surface-900/40 p-4 rounded-xl border border-white/5">
                 <div className="flex justify-between text-xs text-slate-400">
-                  <span className="flex items-center gap-1.5 font-medium"><Cpu size={13} className="text-purple-400" /> Image Authenticity Score</span>
+                  <span className="flex items-center gap-1.5 font-medium">
+                    <Cpu size={13} className="text-purple-400" />
+                    {report.video_analysis ? "Video AI-Generation Score" : "Image Authenticity Score"}
+                  </span>
                   <span className="font-mono text-white font-semibold">{(report.image_confidence * 100).toFixed(0)}%</span>
                 </div>
                 <ConfidenceBar value={report.image_confidence} color="bg-purple-500" />
               </div>
+            )}
+          </div>
+        )}
+
+        {/* Video Forensics & Consistency Breakdown */}
+        {report.video_analysis && (
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-white/10 text-xs">
+            <div className="bg-surface-900/50 p-3 rounded-lg border border-white/5">
+              <div className="text-slate-400">Frames Analyzed</div>
+              <div className="text-white font-mono font-semibold mt-1">{report.video_analysis.frames_analyzed ?? 16}</div>
+            </div>
+            <div className="bg-surface-900/50 p-3 rounded-lg border border-white/5">
+              <div className="text-slate-400">AI Probability</div>
+              <div className="text-white font-mono font-semibold mt-1">
+                {((report.video_analysis.ai_generated_probability ?? 0) * 100).toFixed(1)}%
+              </div>
+            </div>
+            {report.video_analysis.video_text_consistency && (
+              <>
+                <div className="bg-surface-900/50 p-3 rounded-lg border border-white/5">
+                  <div className="text-slate-400">Video–Text Match</div>
+                  <div className="text-white font-mono font-semibold mt-1">{report.video_analysis.video_text_consistency}</div>
+                </div>
+                <div className="bg-surface-900/50 p-3 rounded-lg border border-white/5">
+                  <div className="text-slate-400">Consistency Score</div>
+                  <div className="text-white font-mono font-semibold mt-1">
+                    {((report.video_analysis.consistency_score ?? 0) * 100).toFixed(1)}%
+                  </div>
+                </div>
+              </>
             )}
           </div>
         )}

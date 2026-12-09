@@ -118,12 +118,14 @@ class FEVERDataset:
         labels: List[int],
         tokenizer: Any,
         max_length: int = 512,
+        dynamic_padding: bool = False,
     ):
         self.claims = claims
         self.evidences = evidences
         self.labels = labels
         self.tokenizer = tokenizer
         self.max_length = max_length
+        self.dynamic_padding = dynamic_padding
 
     def __len__(self) -> int:
         return len(self.labels)
@@ -138,10 +140,19 @@ class FEVERDataset:
             claim,
             evidence,
             max_length=self.max_length,
-            padding="max_length",
+            padding=False if self.dynamic_padding else "max_length",
             truncation=True,
-            return_tensors="pt",
+            return_tensors=None if self.dynamic_padding else "pt",
         )
+        if self.dynamic_padding:
+            item = {
+                "input_ids": encoding["input_ids"],
+                "attention_mask": encoding["attention_mask"],
+                "labels": self.labels[idx],
+            }
+            if "token_type_ids" in encoding:
+                item["token_type_ids"] = encoding["token_type_ids"]
+            return item
         return {
             "input_ids": encoding["input_ids"].squeeze(0),
             "attention_mask": encoding["attention_mask"].squeeze(0),

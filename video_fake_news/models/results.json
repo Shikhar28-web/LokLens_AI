@@ -1,0 +1,85 @@
+{
+  "dataset": "Fake Video Corpus (FVC - YouTube/Facebook/Twitter News Videos)",
+  "total_samples": 380,
+  "train_samples": 304,
+  "test_samples": 76,
+  "live_frames_available": 227,
+  "models": {
+    "logistic_regression": {
+      "test_accuracy": 0.7368421052631579,
+      "test_precision": 0.75,
+      "test_recall": 0.75,
+      "test_f1": 0.75,
+      "test_roc_auc": 0.8090277777777778,
+      "confusion_matrix": [
+        [
+          26,
+          10
+        ],
+        [
+          10,
+          30
+        ]
+      ],
+      "cv_5fold_accuracy_mean": 0.6543715846994536,
+      "cv_5fold_accuracy_std": 0.05361042860750979
+    },
+    "random_forest": {
+      "test_accuracy": 0.7236842105263158,
+      "test_precision": 0.7435897435897436,
+      "test_recall": 0.725,
+      "test_f1": 0.7341772151898734,
+      "test_roc_auc": 0.8368055555555555,
+      "confusion_matrix": [
+        [
+          26,
+          10
+        ],
+        [
+          11,
+          29
+        ]
+      ],
+      "cv_5fold_accuracy_mean": 0.6679234972677596,
+      "cv_5fold_accuracy_std": 0.036694141653023905
+    },
+    "xgboost": {
+      "test_accuracy": 0.6842105263157895,
+      "test_precision": 0.66,
+      "test_recall": 0.825,
+      "test_f1": 0.7333333333333333,
+      "test_roc_auc": 0.8052083333333334,
+      "confusion_matrix": [
+        [
+          19,
+          17
+        ],
+        [
+          7,
+          33
+        ]
+      ],
+      "cv_5fold_accuracy_mean": 0.6085792349726776,
+      "cv_5fold_accuracy_std": 0.054025893949074325
+    },
+    "pytorch_mlp": {
+      "test_accuracy": 0.7894736842105263,
+      "test_precision": 0.75,
+      "test_recall": 0.9,
+      "test_f1": 0.8181818181818182,
+      "test_roc_auc": 0.8715277777777778,
+      "confusion_matrix": [
+        [
+          24,
+          12
+        ],
+        [
+          4,
+          36
+        ]
+      ],
+      "device": "cuda"
+    }
+  },
+  "best_sklearn_model": "logistic_regression"
+}

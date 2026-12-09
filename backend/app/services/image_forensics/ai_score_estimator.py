@@ -52,9 +52,9 @@ def estimate_ai_likelihood(scores: Dict[str, float]) -> Dict[str, Any]:
     ai_score = max(0.0, min(ai_score + exif_boost, 1.0))
 
     # ── Determine verdict label ───────────────────────────────────────────────
-    if ai_score >= 0.75:
+    if ai_score >= 0.80:
         label = "LIKELY_AI_GENERATED"
-    elif ai_score >= 0.55 or (ai_score >= 0.4 and frequency_score > 0.6):
+    elif ai_score >= 0.60:
         label = "POSSIBLY_AI_GENERATED"
     elif ela_score >= 0.75 or copy_move_score >= 0.6:
         label = "LIKELY_MANIPULATED"

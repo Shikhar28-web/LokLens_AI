@@ -66,41 +66,65 @@ async def _get_submission_or_404(submission_id: str, db: AsyncSession) -> Submis
 
 # ── Create submission ──────────────────────────────────────────────────────────
 
+VIDEO_EXTENSIONS = {".mp4", ".mov", ".avi", ".mkv", ".webm"}
+MAX_VIDEO_BYTES = 100 * 1024 * 1024  # 100 MB
+
+
 @router.post("", response_model=SubmissionResponse, status_code=status.HTTP_201_CREATED)
 async def create_submission(
     text: Optional[str] = Form(None),
     image: Optional[UploadFile] = File(None),
+    video: Optional[UploadFile] = File(None),
     db: AsyncSession = Depends(get_db),
 ) -> Submission:
     """
     Create a new submission. Accepts:
     - text only
-    - image only
-    - image + text (multimodal)
-
-    Image is validated for type and size. File content is saved to UPLOAD_DIR.
+    - image or video only
+    - image/video + text (multimodal)
     """
-    if not text and not image:
+    media_file = video or image
+    if not text and not media_file:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail="At least one of 'text' or 'image' must be provided.",
+            detail="At least one of 'text', 'image', or 'video' must be provided.",
         )
 
     image_path: Optional[str] = None
 
-    if image:
-        # Security: validate MIME type and file size before reading
-        image_bytes = await validate_image_upload(image, settings)
-        safe_name = f"{uuid.uuid4()}{Path(image.filename or 'upload').suffix.lower()}"
-        dest = settings.upload_path / safe_name
-        dest.write_bytes(image_bytes)
-        image_path = str(dest)
-        logger.info("Image saved to %s", dest)
+    if media_file:
+        ext = Path(media_file.filename or "").suffix.lower()
+        is_vid = bool(video) or ext in VIDEO_EXTENSIONS or (media_file.content_type or "").startswith("video/")
+        if is_vid:
+            if ext not in VIDEO_EXTENSIONS:
+                raise HTTPException(
+                    status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                    detail=f"Unsupported video format '{ext}'. Supported: {', '.join(sorted(VIDEO_EXTENSIONS))}",
+                )
+            video_bytes = await media_file.read()
+            if len(video_bytes) > MAX_VIDEO_BYTES:
+                raise HTTPException(
+                    status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+                    detail="Video exceeds maximum size of 100 MB.",
+                )
+            safe_name = f"{uuid.uuid4()}{ext}"
+            dest = settings.upload_path / safe_name
+            dest.write_bytes(video_bytes)
+            image_path = str(dest)
+            logger.info("Video saved to %s", dest)
+        else:
+            # Security: validate MIME type and file size before reading
+            image_bytes = await validate_image_upload(media_file, settings)
+            safe_name = f"{uuid.uuid4()}{ext or '.jpg'}"
+            dest = settings.upload_path / safe_name
+            dest.write_bytes(image_bytes)
+            image_path = str(dest)
+            logger.info("Image saved to %s", dest)
 
     # Determine input type
-    if text and image:
+    if text and media_file:
         input_type = "multimodal"
-    elif image:
+    elif media_file:
         input_type = "image"
     else:
         input_type = "text"

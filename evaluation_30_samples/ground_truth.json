@@ -1,0 +1,208 @@
+{
+  "texts": [
+    {
+      "id": "text_01",
+      "expected": "REAL",
+      "claim": "India hosted the G20 Leaders Summit in New Delhi in September 2023 under its G20 presidency.",
+      "path": "D:\\Projects\\Political_lens\\evaluation_30_samples\\texts\\text_01.txt"
+    },
+    {
+      "id": "text_02",
+      "expected": "REAL",
+      "claim": "In August 2023, India's Chandrayaan-3 spacecraft successfully made a soft landing near the south pole of the Moon.",
+      "path": "D:\\Projects\\Political_lens\\evaluation_30_samples\\texts\\text_02.txt"
+    },
+    {
+      "id": "text_03",
+      "expected": "REAL",
+      "claim": "The United Kingdom formally left the European Union on January 31, 2020 following the Brexit referendum.",
+      "path": "D:\\Projects\\Political_lens\\evaluation_30_samples\\texts\\text_03.txt"
+    },
+    {
+      "id": "text_04",
+      "expected": "REAL",
+      "claim": "Unified Payments Interface (UPI) was developed by the National Payments Corporation of India (NPCI).",
+      "path": "D:\\Projects\\Political_lens\\evaluation_30_samples\\texts\\text_04.txt"
+    },
+    {
+      "id": "text_05",
+      "expected": "REAL",
+      "claim": "The Goods and Services Tax (GST) was implemented across India on July 1, 2017.",
+      "path": "D:\\Projects\\Political_lens\\evaluation_30_samples\\texts\\text_05.txt"
+    },
+    {
+      "id": "text_06",
+      "expected": "FAKE",
+      "claim": "UNESCO officially declared India's national anthem Jana Gana Mana the best national anthem in the world.",
+      "path": "D:\\Projects\\Political_lens\\evaluation_30_samples\\texts\\text_06.txt"
+    },
+    {
+      "id": "text_07",
+      "expected": "FAKE",
+      "claim": "The Reserve Bank of India declared that 500 rupee notes with a star symbol are fake and invalid.",
+      "path": "D:\\Projects\\Political_lens\\evaluation_30_samples\\texts\\text_07.txt"
+    },
+    {
+      "id": "text_08",
+      "expected": "FAKE",
+      "claim": "The Government of India is distributing free laptops to all students who register on a viral WhatsApp link.",
+      "path": "D:\\Projects\\Political_lens\\evaluation_30_samples\\texts\\text_08.txt"
+    },
+    {
+      "id": "text_09",
+      "expected": "FAKE",
+      "claim": "NASA confirmed that Earth will experience six days of complete darkness in December due to a solar storm.",
+      "path": "D:\\Projects\\Political_lens\\evaluation_30_samples\\texts\\text_09.txt"
+    },
+    {
+      "id": "text_10",
+      "expected": "FAKE",
+      "claim": "5G mobile network towers cause and spread the coronavirus disease.",
+      "path": "D:\\Projects\\Political_lens\\evaluation_30_samples\\texts\\text_10.txt"
+    }
+  ],
+  "images": [
+    {
+      "id": "img_01",
+      "expected": "REAL",
+      "banner": "WORLD NEWS BULLETIN",
+      "headline": "India hosted the 18th G20 Leaders Summit in New Delhi in September 2023.",
+      "path": "D:\\Projects\\Political_lens\\evaluation_30_samples\\images\\img_01.png"
+    },
+    {
+      "id": "img_02",
+      "expected": "REAL",
+      "banner": "SCIENCE & POLICY",
+      "headline": "ISRO's Chandrayaan-3 mission landed safely near the lunar south pole in August 2023.",
+      "path": "D:\\Projects\\Political_lens\\evaluation_30_samples\\images\\img_02.png"
+    },
+    {
+      "id": "img_03",
+      "expected": "REAL",
+      "banner": "EUROPEAN POLICY",
+      "headline": "The European Union AI Act officially entered into force on August 1, 2024.",
+      "path": "D:\\Projects\\Political_lens\\evaluation_30_samples\\images\\img_03.png"
+    },
+    {
+      "id": "img_04",
+      "expected": "REAL",
+      "banner": "DIGITAL ECONOMY",
+      "headline": "India's Unified Payments Interface UPI was launched by the National Payments Corporation of India.",
+      "path": "D:\\Projects\\Political_lens\\evaluation_30_samples\\images\\img_04.png"
+    },
+    {
+      "id": "img_05",
+      "expected": "REAL",
+      "banner": "ECONOMIC POLICY",
+      "headline": "The Goods and Services Tax GST was implemented across India on July 1, 2017.",
+      "path": "D:\\Projects\\Political_lens\\evaluation_30_samples\\images\\img_05.png"
+    },
+    {
+      "id": "img_06",
+      "expected": "FAKE",
+      "banner": "VIRAL CLAIM",
+      "headline": "UNESCO declared India's national anthem Jana Gana Mana the best anthem in the world.",
+      "path": "D:\\Projects\\Political_lens\\evaluation_30_samples\\images\\img_06.png"
+    },
+    {
+      "id": "img_07",
+      "expected": "FAKE",
+      "banner": "BREAKING ALERT",
+      "headline": "Reserve Bank of India declared 500 rupee notes with a star symbol are fake and invalid.",
+      "path": "D:\\Projects\\Political_lens\\evaluation_30_samples\\images\\img_07.png"
+    },
+    {
+      "id": "img_08",
+      "expected": "FAKE",
+      "banner": "GOVERNMENT SCHEME",
+      "headline": "Government is giving free mobile recharge under PM Free Recharge Yojana via WhatsApp.",
+      "path": "D:\\Projects\\Political_lens\\evaluation_30_samples\\images\\img_08.png"
+    },
+    {
+      "id": "img_09",
+      "expected": "FAKE",
+      "banner": "GLOBAL NEWS",
+      "headline": "NASA confirmed Earth will experience six days of complete darkness due to a solar storm.",
+      "path": "D:\\Projects\\Political_lens\\evaluation_30_samples\\images\\img_09.png"
+    },
+    {
+      "id": "img_10",
+      "expected": "FAKE",
+      "banner": "HEALTH ALERT",
+      "headline": "5G mobile network towers cause and spread the coronavirus pandemic.",
+      "path": "D:\\Projects\\Political_lens\\evaluation_30_samples\\images\\img_10.png"
+    }
+  ],
+  "videos": [
+    {
+      "id": "vid_01",
+      "expected": "REAL",
+      "source": "real",
+      "split": "test",
+      "path": "D:\\Projects\\Political_lens\\evaluation_30_samples\\videos\\vid_real_01.mp4"
+    },
+    {
+      "id": "vid_02",
+      "expected": "REAL",
+      "source": "real",
+      "split": "test",
+      "path": "D:\\Projects\\Political_lens\\evaluation_30_samples\\videos\\vid_real_02.mp4"
+    },
+    {
+      "id": "vid_03",
+      "expected": "REAL",
+      "source": "real",
+      "split": "test",
+      "path": "D:\\Projects\\Political_lens\\evaluation_30_samples\\videos\\vid_real_03.mp4"
+    },
+    {
+      "id": "vid_04",
+      "expected": "REAL",
+      "source": "real",
+      "split": "test",
+      "path": "D:\\Projects\\Political_lens\\evaluation_30_samples\\videos\\vid_real_04.mp4"
+    },
+    {
+      "id": "vid_05",
+      "expected": "REAL",
+      "source": "real",
+      "split": "test",
+      "path": "D:\\Projects\\Political_lens\\evaluation_30_samples\\videos\\vid_real_05.mp4"
+    },
+    {
+      "id": "vid_06",
+      "expected": "AI_GENERATED",
+      "source": "hunyuan15",
+      "split": "external_test",
+      "path": "D:\\Projects\\Political_lens\\evaluation_30_samples\\videos\\vid_ai_06.mp4"
+    },
+    {
+      "id": "vid_07",
+      "expected": "AI_GENERATED",
+      "source": "hunyuan15",
+      "split": "external_test",
+      "path": "D:\\Projects\\Political_lens\\evaluation_30_samples\\videos\\vid_ai_07.mp4"
+    },
+    {
+      "id": "vid_08",
+      "expected": "AI_GENERATED",
+      "source": "hunyuan15",
+      "split": "external_test",
+      "path": "D:\\Projects\\Political_lens\\evaluation_30_samples\\videos\\vid_ai_08.mp4"
+    },
+    {
+      "id": "vid_09",
+      "expected": "AI_GENERATED",
+      "source": "hunyuan15",
+      "split": "external_test",
+      "path": "D:\\Projects\\Political_lens\\evaluation_30_samples\\videos\\vid_ai_09.mp4"
+    },
+    {
+      "id": "vid_10",
+      "expected": "AI_GENERATED",
+      "source": "hunyuan15",
+      "split": "external_test",
+      "path": "D:\\Projects\\Political_lens\\evaluation_30_samples\\videos\\vid_ai_10.mp4"
+    }
+  ]
+}

@@ -44,6 +44,20 @@ FALSE_ORG_TOKENS_IF_ALLCAPS_LOCATION = {
     "mumbai", "delhi", "india", "pakistan", "china", "usa", "uk",
 }
 
+# ── Known organizations often misclassified as PERSON or LOC by small spaCy ──
+KNOWN_ORGS = {
+    "nasa", "isro", "esa", "spacex", "roscosmos", "jaxa", "who", "unesco",
+    "unicef", "eci", "election commission", "supreme court", "rbi", "sebi",
+    "niti aayog", "fbi", "cia", "nato", "bjp", "inc", "aap", "congress",
+}
+
+# ── Celestial bodies (rescued from PERSON/ORG/LOC into dedicated bucket) ─────
+CELESTIAL_BODIES = {
+    "sun", "moon", "earth", "mercury", "venus", "mars", "jupiter", "saturn",
+    "uranus", "neptune", "pluto", "europa", "titan", "ganymede", "callisto",
+    "io", "phobos", "deimos", "milky way", "solar system", "halley's comet",
+}
+
 
 def get_spacy_model():
     """Lazily load the spaCy model."""
@@ -81,7 +95,15 @@ def extract_entities(text: str) -> Dict[str, List[str]]:
     - concepts: List of political/domain concepts
     """
     if not text:
-        return {"persons": [], "orgs": [], "locations": [], "dates": [], "numbers": [], "concepts": []}
+        return {
+            "persons": [],
+            "orgs": [],
+            "locations": [],
+            "celestial_bodies": [],
+            "dates": [],
+            "numbers": [],
+            "concepts": [],
+        }
 
     nlp = get_spacy_model()
     doc = nlp(text)
@@ -90,6 +112,7 @@ def extract_entities(text: str) -> Dict[str, List[str]]:
         "persons": set(),
         "orgs": set(),
         "locations": set(),
+        "celestial_bodies": set(),
         "dates": set(),
         "numbers": set(),
         "concepts": set()
@@ -101,7 +124,24 @@ def extract_entities(text: str) -> Dict[str, List[str]]:
 
         if not text_val:
             continue
-            
+
+        norm_val = re.sub(r"^(?:the|a|an)\s+", "", text_val.lower()).strip()
+
+        # Fix: Rescue celestial bodies regardless of spaCy's tag (LOC/PERSON/ORG/GPE)
+        if norm_val in CELESTIAL_BODIES:
+            entities["celestial_bodies"].add(re.sub(r"^(?:the|a|an)\s+", "", text_val, flags=re.IGNORECASE).strip())
+            continue
+
+        # Fix: Rescue known organizations misclassified as PERSON/LOC/GPE
+        if norm_val in KNOWN_ORGS:
+            entities["orgs"].add(text_val)
+            continue
+
+        # Fix: Rescue known locations misclassified as PERSON/ORG
+        if norm_val in KNOWN_LOCATIONS:
+            entities["locations"].add(text_val)
+            continue
+
         # Fix: SpaCy sometimes tags "Sector XX" or similar as DATE or ORG
         if re.search(r'(?i)\bsector\s*\d+', text_val):
             entities["concepts"].add(text_val)
@@ -131,6 +171,20 @@ def extract_entities(text: str) -> Dict[str, List[str]]:
 
         elif label in ("MONEY", "PERCENT", "QUANTITY", "CARDINAL"):
             entities["numbers"].add(text_val)
+
+    # Catch capitalized celestial bodies & known orgs missed by spaCy NER
+    for match in re.finditer(r"\b(?:[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?|[A-Z]{2,6})\b", text):
+        cand = match.group(0)
+        cand_lower = cand.lower()
+        if cand_lower in CELESTIAL_BODIES:
+            entities["celestial_bodies"].add(cand)
+            entities["persons"].discard(cand)
+            entities["orgs"].discard(cand)
+            entities["locations"].discard(cand)
+        elif cand_lower in KNOWN_ORGS:
+            entities["orgs"].add(cand)
+            entities["persons"].discard(cand)
+            entities["locations"].discard(cand)
 
     # Also check ALL-CAPS single tokens — spaCy often misidentifies acronyms
     # like "MUMBAI" (all caps in a headline) as ORG
